@@ -1,18 +1,21 @@
 :root {
-  --color-primary: #1900b8;
-  --color-primary-soft: #12008b;
-  --color-secondary: #0754b5;
-  --color-secondary-soft: #e7efff;
-  --color-accent: #ffdf59;
+  /* Brand: taken from the Metaxur logo (orange mark, black wordmark). */
+  --color-primary: #fe7620;        /* logo orange: fills, buttons, accents */
+  --color-primary-strong: #e5610d; /* hover state for orange fills */
+  --color-primary-text: #b5460b;   /* orange for text on light backgrounds (AA contrast) */
+  --color-primary-soft: #fff1e7;   /* light orange tint for icon chips and washes */
+  --color-ink: #0b0b0c;            /* logo black: footer, dark panels */
+  --color-ink-soft: #1f1f23;
+
   --color-surface: #ffffff;
-  --color-surface-alt: #f7f7fb;
-  --color-surface-strong: #e6e6f0;
-  --color-border: rgba(25, 0, 184, 0.12);
-  --color-text: #171626;
-  --color-text-muted: #555466;
+  --color-surface-alt: #f7f6f4;
+  --color-surface-strong: #ece9e5;
+  --color-border: rgba(11, 11, 12, 0.1);
+  --color-text: #141414;
+  --color-text-muted: #55555b;
   --color-success: #15803d;
   --color-error: #b91c1c;
-  --color-shadow: rgba(25, 0, 184, 0.08);
+  --color-shadow: rgba(11, 11, 12, 0.07);
   --radius-sm: 0.5rem;
   --radius-md: 0.875rem;
   --radius-lg: 1.25rem;

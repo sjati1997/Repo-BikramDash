@@ -6,34 +6,15 @@
   letter-spacing: -0.04em;
 }
 
-.brand-mark {
+.brand-logo {
   display: block;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: auto;
+  height: 2.6rem;
   flex: 0 0 auto;
 }
 
-.brand-name {
-  font-family: "Space Grotesk", "Inter", sans-serif;
-  font-size: 1.75rem;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: #14123a;
-}
-
-.brand-name .brand-x {
-  color: var(--color-secondary);
-  border-bottom: 0.2rem solid var(--color-accent);
-}
-
-.site-footer .footer-brand .brand-name {
-  color: #ffffff;
-}
-
-.site-footer .footer-brand .brand-name .brand-x {
-  color: var(--color-accent);
-  border-bottom: 0;
+.footer-brand .brand-logo {
+  height: 2.2rem;
 }
 
 .site-header {
@@ -81,7 +62,7 @@
   width: 100%;
   height: 2px;
   border-radius: 999px;
-  background: var(--color-secondary);
+  background: var(--color-primary);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform var(--transition);
@@ -116,14 +97,14 @@
 }
 
 .button-primary {
-  background: var(--color-secondary);
-  color: #ffffff;
-  box-shadow: 0 12px 28px rgba(7, 84, 181, 0.2);
+  background: var(--color-primary);
+  color: var(--color-ink);
+  box-shadow: 0 12px 28px rgba(254, 118, 32, 0.28);
 }
 
 .button-primary:hover,
 .button-primary:focus-visible {
-  background: #064795;
+  background: var(--color-primary-strong);
 }
 
 .button-secondary {
@@ -180,7 +161,7 @@
 .value-card:hover,
 .value-card:focus-within {
   transform: translateY(-4px);
-  border-color: rgba(7, 84, 181, 0.28);
+  border-color: rgba(254, 118, 32, 0.45);
 }
 
 .card-icon {
@@ -191,14 +172,14 @@
   height: 3rem;
   margin-bottom: 1rem;
   border-radius: 0.85rem;
-  background: var(--color-secondary-soft);
-  color: var(--color-secondary);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-text);
   font-weight: 800;
 }
 
 .site-footer {
   padding: 3.5rem 0 1rem;
-  background: var(--color-primary);
+  background: var(--color-ink);
   color: rgba(255, 255, 255, 0.8);
 }
 
@@ -207,6 +188,15 @@
 .site-footer p,
 .site-footer span {
   color: rgba(255, 255, 255, 0.85);
+}
+
+.site-footer a {
+  transition: color var(--transition);
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: var(--color-primary);
 }
 
 .footer-grid {

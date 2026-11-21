@@ -1,13 +1,189 @@
+:root {
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ---------- Scroll reveal ---------- */
+
+/* Side-sliding sections must not cause sideways scrolling on phones. */
+main {
+  overflow-x: clip;
+}
+
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 600ms ease, transform 600ms ease;
+  transform: translateY(24px);
+  transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal[data-reveal="left"] {
+  transform: translateX(-32px);
+}
+
+.reveal[data-reveal="right"] {
+  transform: translateX(32px);
+}
+
+.reveal[data-reveal="zoom"] {
+  transform: scale(0.95);
 }
 
 .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
+
+/* Hero copy: the block stays put and its lines arrive one by one. */
+.hero-copy.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.hero-copy.reveal > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
+}
+
+.hero-copy.is-visible > * {
+  opacity: 1;
+  transform: none;
+}
+
+.hero-copy > :nth-child(2) { transition-delay: 90ms; }
+.hero-copy > :nth-child(3) { transition-delay: 180ms; }
+.hero-copy > :nth-child(4) { transition-delay: 270ms; }
+.hero-copy > :nth-child(5) { transition-delay: 360ms; }
+
+/* ---------- Brand mark ---------- */
+
+@keyframes logo-in {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+}
+
+.brand-logo {
+  animation: logo-in 700ms var(--ease-out) 100ms backwards;
+  transition: transform 300ms var(--ease-out);
+}
+
+.brand:hover .brand-logo,
+.brand:focus-visible .brand-logo {
+  transform: scale(1.04);
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  transition: box-shadow 250ms ease, background 250ms ease;
+}
+
+.site-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 10px 30px rgba(11, 11, 12, 0.08);
+}
+
+/* ---------- Hero visual ---------- */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(254, 118, 32, 0.7); }
+  50% { box-shadow: 0 0 0 6px rgba(254, 118, 32, 0); }
+}
+
+.main-card {
+  animation: float 7s ease-in-out infinite;
+}
+
+.floating-badge {
+  animation: float 5.5s ease-in-out -2s infinite;
+}
+
+.dot-two {
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+/* ---------- Cards ---------- */
+
+.value-card,
+.info-card,
+.service-card,
+.stat-item {
+  transition: transform 250ms var(--ease-out), box-shadow 250ms ease, border-color 250ms ease;
+}
+
+.value-card:hover,
+.value-card:focus-within,
+.info-card:hover,
+.service-card:hover,
+.service-card:focus-within,
+.stat-item:hover {
+  transform: translateY(-6px);
+  border-color: rgba(254, 118, 32, 0.45);
+  box-shadow: 0 22px 44px rgba(11, 11, 12, 0.12);
+}
+
+/* ---------- Buttons ---------- */
+
+.button-primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.button-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 650ms var(--ease-out);
+}
+
+.button-primary:hover::after,
+.button-primary:focus-visible::after {
+  transform: translateX(120%);
+}
+
+/* ---------- Mobile menu ---------- */
+
+.nav-toggle span {
+  transition: transform 250ms var(--ease-out), opacity 200ms ease;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(calc(0.3rem + 2px)) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(calc(-0.3rem - 2px)) rotate(-45deg);
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@media (max-width: 720px) {
+  .nav-list.is-open {
+    animation: menu-in 250ms var(--ease-out);
+  }
+}
+
+/* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -18,9 +194,12 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
 
-  .reveal {
+  .reveal,
+  .reveal[data-reveal],
+  .hero-copy.reveal > * {
     opacity: 1;
     transform: none;
   }

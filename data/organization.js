@@ -3,7 +3,7 @@ window.organization = {
     name: "Metaxur",
     tagline: "[Metaxur tagline]",
     description: "Metaxur",
-    logo: "assets/images/metaxur-mark.svg"
+    logo: "assets/images/metaxur-logo.png"
   },
   contact: {
     email: "hello@example.com",

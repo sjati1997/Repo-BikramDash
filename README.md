@@ -17,13 +17,13 @@ This project is the Phase 1 foundation for a production-ready Metaxur website bu
 
 ## Brand system
 
-- Logo mark: `assets/images/metaxur-mark.svg` (reversed for dark backgrounds: `metaxur-mark-reversed.svg`; full lockup: `metaxur-logo.svg`)
-- Favicon: `assets/icons/favicon.svg`
-- Purple: `#1900B8`
-- Blue: `#0754B5`
-- Yellow accent: `#FFDF59`
+- Logo: `assets/images/metaxur-logo.png` (white-text version for dark backgrounds: `metaxur-logo-white.png`)
+- Favicon: `assets/icons/favicon.png` (plus `apple-touch-icon.png` for iOS home screens)
+- Orange: `#FE7620` (from the logo mark), with `#B5460B` for orange text on light backgrounds
+- Black: `#0B0B0C` (from the logo wordmark)
+- Warm neutrals for surfaces and borders
 
-The palette is centralized in `css/variables.css`. Purple and blue carry the primary UI; yellow is reserved for accents.
+The palette is centralized in `css/variables.css`. Orange carries buttons, links and highlights (with black text on orange fills for contrast); black is used for the footer and dark panels.
 
 ## Local preview
 

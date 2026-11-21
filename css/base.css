@@ -19,7 +19,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--color-secondary);
+  color: var(--color-primary-text);
 }
 
 .section-heading {
@@ -65,7 +65,7 @@ p {
   gap: 0.45rem;
   margin-top: 1rem;
   font-weight: 600;
-  color: var(--color-secondary);
+  color: var(--color-primary-text);
 }
 
 .text-link::after {
@@ -76,4 +76,14 @@ p {
 .text-link:hover::after,
 .text-link:focus-visible::after {
   transform: translateX(3px);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary-text);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--color-primary);
+  color: var(--color-ink);
 }

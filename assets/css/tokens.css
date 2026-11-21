@@ -1,0 +1,161 @@
+/* ==========================================================================
+   Metaxur design tokens
+   --------------------------------------------------------------------------
+   Derived from assets/images/metaxur-logo.png:
+     - Mark: an orange (#FE7620) isometric "M" built from four flat shapes —
+       a chevron on top and three legs whose ends are cut at 30°, like the
+       faces of a cube drawn in isometric projection.
+     - Wordmark: black (#000), squared letterforms with softly rounded
+       corners and very even stroke weight.
+
+   PALETTE ROLES
+   The logo has two colours (orange, black). The brief needs three brand
+   roles, so the missing ones are a shade and a tint of the orange:
+     --brand      #FE7620  logo orange. Primary buttons, icon tiles (hover),
+                           the main coloured band, active nav underline.
+     --brand-2    #B5460B  burnt orange, a deep shade of --brand. Links,
+                           hover states, the closing CTA band, left-border
+                           accents, and any orange that must be read as text.
+     --highlight  #FFB27A  peach, a light tint of --brand. Accent ONLY on
+                           dark (--ink / --brand-2) backgrounds: eyebrows,
+                           icons in tiles, CTA buttons on dark, ::selection.
+     --ink        #140C07  near-black with a warm orange cast (the wordmark's
+                           black, pulled toward the brand hue). Live
+                           background base, footer.
+   Neutrals are faintly warmed toward the orange so they sit with the brand.
+
+   CONTRAST (WCAG 2.x, measured)            ratio   rule
+     --foreground on --background           17.4    body text ✓
+     --muted-foreground on --background      7.1    secondary text ✓
+     --muted-foreground on --surface         6.5    ✓
+     --brand-2 on white / --background       5.5    links + small orange text ✓
+     --brand-2 on --surface                  4.9    ✓
+     --brand-2 on --brand-soft               4.9    icons in idle tiles ✓
+     white on --brand-2                      5.5    CTA band text ✓
+     --ink on --brand                        7.2    text/icons on orange fills ✓
+     --highlight on --ink                   11.0    accent on dark ✓
+     --brand on --ink                        7.2    orange on dark ✓
+     --input on white                        3.8    field underline (UI 3:1) ✓
+   RESTRICTIONS (the equivalent of RKS's "no yellow on white"):
+     ✗ --brand as text or icon on light backgrounds (2.7:1). Use --brand-2.
+     ✗ white text on --brand (2.7:1). Orange fills always carry --ink text.
+     ✗ --highlight on light backgrounds (1.8:1). Dark backgrounds only.
+     ~ --highlight on --brand-2 is 3.1:1: large text / icons / button
+       edges only, never body text.
+
+   SIGNATURE SHAPE — the "bevel"
+   The mark's legs end in 30° cuts (isometric). The site's signature is a
+   bevelled box: the top-left and bottom-right corners cut off at 30°
+   (wider than tall, ratio 1 : 0.577), the other two square. Three sizes:
+   .bevel-sm (0.5rem), .bevel (1.5rem), .bevel-lg (3rem). Used only on icon
+   tiles, photo frames, CTA bands, the content sheet and badges; cards and
+   buttons stay square.
+   It is drawn with clip-path, which also clips box-shadow and outlines, so:
+     - put shadows on a wrapper with filter: drop-shadow(), and
+     - never bevel a focusable element itself (bevel its parent/child).
+
+   FONTS
+     Headings: Saira — squared, round-cornered geometric letters that echo
+               the wordmark without being a novelty display face.
+     Body:     Noto Sans — neutral and highly legible.
+   ========================================================================== */
+
+:root {
+  /* Brand */
+  --brand: #fe7620;
+  --brand-2: #b5460b;
+  --highlight: #ffb27a;
+  --ink: #140c07;
+  --brand-soft: #fff0e5;
+  --highlight-soft: #fff6ee;
+
+  /* Neutrals (warmed toward the brand) */
+  --background: #fdfcfb;
+  --surface: #f6f2ef;
+  --foreground: #1f1610;
+  --muted-foreground: #5f554e;
+  --border: #eae2dc;
+  --input: #8c8178;
+  --ring: var(--brand-2);
+  --ring-on-dark: var(--highlight);
+  --danger: #b42318;
+  --success: #15803d;
+
+  /* Live background */
+  --live-gradient: radial-gradient(
+    120% 90% at 85% 10%,
+    var(--brand) 0%,
+    color-mix(in srgb, var(--brand) 55%, var(--ink)) 38%,
+    var(--ink) 75%
+  );
+
+  /* Type */
+  --font-heading: "Saira", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Noto Sans", "Segoe UI", system-ui, sans-serif;
+
+  /* Signature shape: 30° bevel (height = width × tan 30°) */
+  --bevel-sm: 0.5rem;
+  --bevel-md: 1.5rem;
+  --bevel-lg: 3rem;
+  --bevel-ratio: 0.577;
+
+  /* Layout */
+  --container: 76rem;
+  --sheet-max: 100rem;
+  --header-h: 4rem;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration: 0.6s;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --header-h: 5rem;
+  }
+}
+
+/* ---------- Signature shape utilities ---------- */
+
+.bevel-sm,
+.bevel,
+.bevel-lg {
+  --_x: var(--bevel-md);
+  --_y: calc(var(--_x) * var(--bevel-ratio));
+  clip-path: polygon(
+    var(--_x) 0, 100% 0,
+    100% calc(100% - var(--_y)), calc(100% - var(--_x)) 100%,
+    0 100%, 0 var(--_y)
+  );
+}
+
+.bevel-sm { --_x: var(--bevel-sm); }
+.bevel-lg { --_x: var(--bevel-lg); }
+
+/* ---------- Brand bar (precedes every eyebrow) ---------- */
+
+.brand-bar {
+  display: inline-flex;
+  gap: 3px;
+  vertical-align: middle;
+}
+
+.brand-bar span {
+  width: 16px;
+  height: 4px;
+}
+
+.brand-bar span:nth-child(1) { background: var(--brand); }
+.brand-bar span:nth-child(2) { background: var(--brand-2); }
+.brand-bar span:nth-child(3) { background: var(--highlight); }
+
+/* Full-width rule on top of the footer: 3fr / 2fr / 1fr */
+.brand-rule {
+  display: grid;
+  grid-template-columns: 3fr 2fr 1fr;
+  height: 4px;
+}
+
+.brand-rule span:nth-child(1) { background: var(--brand); }
+.brand-rule span:nth-child(2) { background: var(--brand-2); }
+.brand-rule span:nth-child(3) { background: var(--highlight); }
