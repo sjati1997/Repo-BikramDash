@@ -1,134 +1,226 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Learn more about Metaxur, our values, and the principles guiding our work." />
-    <meta name="theme-color" content="#fe7620" />
-    <link rel="icon" href="assets/icons/favicon.png" type="image/png" />
-    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
-    <title>About | Metaxur</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="css/variables.css" />
-    <link rel="stylesheet" href="css/reset.css" />
-    <link rel="stylesheet" href="css/base.css" />
-    <link rel="stylesheet" href="css/components.css" />
-    <link rel="stylesheet" href="css/sections.css" />
-    <link rel="stylesheet" href="css/animations.css" />
-    <link rel="stylesheet" href="css/responsive.css" />
-    <script src="data/organization.js" defer></script>
-    <script src="js/navigation.js" defer></script>
-    <script src="js/animations.js" defer></script>
-    <script src="js/main.js" defer></script>
-  </head>
-  <body>
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="index.html" aria-label="Go to homepage">
-          <img class="brand-logo" src="assets/images/metaxur-logo.png" alt="Metaxur" width="1031" height="206" />
-        </a>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About | Metaxur</title>
+  <meta name="description" content="Learn who Metaxur is, what we believe in, and the values that guide how we work with organizations." />
+  <link rel="canonical" href="https://metaxur.info/about.html" />
+  <meta name="theme-color" content="#fe7620" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Metaxur" />
+  <meta property="og:title" content="About | Metaxur" />
+  <meta property="og:description" content="Who Metaxur is, what we believe in, and the values that guide our work." />
+  <meta property="og:url" content="https://metaxur.info/about.html" />
+  <meta property="og:image" content="https://metaxur.info/assets/img/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="About | Metaxur" />
+  <meta name="twitter:description" content="Who Metaxur is, what we believe in, and the values that guide our work." />
+  <meta name="twitter:image" content="https://metaxur.info/assets/img/og-image.png" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=Saira:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/motion.css" />
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="assets/js/content.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/network-canvas.js" defer></script>
+  <script src="assets/js/effects.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="live-bg" aria-hidden="true"></div>
+  <header class="site-header" id="site-header"></header>
+  <noscript>
+    <nav class="noscript-nav" aria-label="Main">
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="approach.html">Approach</a><a href="contact.html">Contact</a>
+    </nav>
+  </noscript>
 
-        <nav class="site-nav" aria-label="Main navigation">
-          <button class="nav-toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="Toggle navigation menu">
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
+  <main id="main" tabindex="-1">
 
-          <ul class="nav-list" id="primary-navigation">
-            <li><a href="about.html">About</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
+    <!-- ============ Banner ============ -->
+    <section class="page-banner on-dark" aria-labelledby="page-title">
+      <div class="container enter">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#chevron-right"></use></svg></li>
+            <li><span aria-current="page">About</span></li>
+          </ol>
         </nav>
-
-        <a class="button button-primary header-cta" href="contact.html">Book a consultation</a>
+        <p class="eyebrow"><span class="brand-bar" aria-hidden="true"><span></span><span></span><span></span></span>About Metaxur</p>
+        <h1 class="h-banner" id="page-title">Built on clarity<span class="dot">.</span> Driven by progress<span class="dot">.</span></h1>
+        <p class="lead">We help people and organizations navigate change with confidence, transparency and practical support.</p>
       </div>
-    </header>
+    </section>
 
-    <main>
-      <section class="page-hero">
-        <div class="container">
-          <div class="page-intro reveal">
-            <p class="eyebrow">About</p>
-            <h1>Thoughtful organization, clear direction.</h1>
-            <p>
-              [Organization Name] is a placeholder organization dedicated to helping people and institutions navigate change with confidence, transparency, and practical support.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="section-shell page-content">
-        <div class="container about-grid">
-          <div class="about-copy reveal" data-reveal="left">
-            <p>
-              We are building a structure grounded in clarity, reliability, and long-term value. Our approach focuses on helping organizations make sound decisions, strengthen systems, and communicate with confidence.
-            </p>
-            <p>
-              This placeholder page is intentionally simple and structured for future content expansion. Replace the copy here with a meaningful organization story, leadership overview, and operational philosophy as the business grows.
-            </p>
-          </div>
-
-          <div class="about-panel reveal" data-reveal="right">
-            <div class="feature-list">
-              <div class="feature-item">
-                <span class="feature-icon" aria-hidden="true">A</span>
-                <div>
-                  <h3>Approach</h3>
-                  <p>Clear strategy before execution.</p>
+    <!-- ============ Light sheet: about + fact box ============ -->
+    <div class="sheet-wrap">
+      <div class="sheet bevel-lg">
+        <section class="section" aria-labelledby="about-title">
+          <div class="container">
+            <div class="grid-12" style="align-items:center">
+              <div class="col-5" data-reveal>
+                <div class="tilt" data-tilt="8">
+                  <div class="photo-shadow">
+                    <div class="photo-frame bevel" data-glare>
+                      <picture>
+                        <source srcset="assets/img/photos/about-studio.webp" type="image/webp" />
+                        <img src="assets/img/photos/about-studio.jpg" alt="" width="1200" height="1500" loading="lazy" decoding="async" />
+                      </picture>
+                    </div>
+                  </div>
+                  <div class="float-badge">
+                    <div class="bevel-sm">
+                      <svg viewBox="0 0 200 192" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#mark"></use></svg>
+                      <div><strong>Metaxur</strong><span>metaxur.info</span></div>
+                    </div>
+                  </div>
                 </div>
               </div>
-              <div class="feature-item">
-                <span class="feature-icon" aria-hidden="true">S</span>
-                <div>
-                  <h3>Systems</h3>
-                  <p>Reliable foundations for sustainable progress.</p>
-                </div>
-              </div>
-              <div class="feature-item">
-                <span class="feature-icon" aria-hidden="true">V</span>
-                <div>
-                  <h3>Values</h3>
-                  <p>Transparency, accountability, and long-term thinking.</p>
+              <div class="col-7" data-reveal>
+                <p class="eyebrow"><span class="brand-bar" aria-hidden="true"><span></span><span></span><span></span></span>Who we are</p>
+                <h2 class="h-section" id="about-title">A partner for clear, lasting progress.</h2>
+                <!-- TODO(content): Metaxur's story, leadership and operating philosophy -->
+                <div class="prose" style="margin-top:1.5rem">
+                  <p class="lead">Metaxur is built around a simple idea: good work starts with a clear understanding of the problem and a plan that people can follow.</p>
+                  <p class="muted">We focus on helping organizations make sound decisions, strengthen their systems and communicate with confidence. That means listening first, being honest about trade-offs, and staying involved until the results are real.</p>
+                  <p class="muted">We keep our structure lean and our relationships long-term. The aim is not to make ourselves indispensable, but to leave every team we work with stronger and more capable than before.</p>
                 </div>
               </div>
             </div>
+
+            <!-- TODO(content): fill in the company facts -->
+            <div class="fact-box bevel" data-reveal>
+              <h3 class="h-card">Company at a glance</h3>
+              <dl>
+                <div><dt>Legal name</dt><dd>[Registered company name]</dd></div>
+                <div><dt>Founded</dt><dd>[Year]</dd></div>
+                <div><dt>Headquarters</dt><dd>[City, Country]</dd></div>
+                <div><dt>Industry</dt><dd>[Industry]</dd></div>
+                <div><dt>Team</dt><dd>[Team size]</dd></div>
+                <div><dt>Website</dt><dd>metaxur.info</dd></div>
+              </dl>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ============ Mission + values (on the live background) ============ -->
+    <section class="section on-dark" aria-labelledby="purpose-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow"><span class="brand-bar" aria-hidden="true"><span></span><span></span><span></span></span>Purpose</p>
+          <h2 class="h-section" id="purpose-title">Why we exist.</h2>
+        </div>
+
+        <div class="pillar-grid">
+          <article class="pillar-card has-tile" data-reveal>
+            <span class="icon-tile icon-tile--lg bevel-sm"><svg class="icon icon-lg" aria-hidden="true"><use href="assets/img/icons.svg#eye"></use></svg></span>
+            <h3 class="h-card">Our vision</h3>
+            <p>To be a trusted long-term partner, building lasting relationships rooted in integrity, clarity and practical results for the people and organizations we serve.</p>
+          </article>
+          <article class="pillar-card has-tile" data-reveal>
+            <span class="icon-tile icon-tile--lg bevel-sm"><svg class="icon icon-lg" aria-hidden="true"><use href="assets/img/icons.svg#flag"></use></svg></span>
+            <h3 class="h-card">Our mission</h3>
+            <p>To enable thoughtful progress by helping organizations turn complex challenges into clear actions that support sustainable growth.</p>
+          </article>
+        </div>
+
+        <h2 class="h-section values-title" id="values-title" data-reveal>Our values</h2>
+        <ul class="value-grid" role="list" aria-labelledby="values-title">
+          <li class="value-card" data-reveal>
+            <div class="emblem bevel-sm">
+              <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                <path d="M32 12 46 18v12c0 10-6 17-14 21-8-4-14-11-14-21V18Z" />
+                <path class="accent" d="m26 31 5 5 9-10" />
+              </svg>
+            </div>
+            <h3>Integrity</h3>
+            <p>Honest communication and dependable action form the basis of trust.</p>
+          </li>
+          <li class="value-card" data-reveal>
+            <div class="emblem bevel-sm">
+              <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                <circle cx="29" cy="29" r="12" />
+                <path d="m38 38 10 10" />
+                <path class="accent" d="M23 29a6 6 0 0 1 6-6" />
+              </svg>
+            </div>
+            <h3>Clarity</h3>
+            <p>Clear priorities help teams move forward with confidence and purpose.</p>
+          </li>
+          <li class="value-card" data-reveal>
+            <div class="emblem bevel-sm">
+              <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                <path d="M17 30a15 15 0 0 1 26-9" />
+                <path d="M44 13v8h-8" />
+                <path d="M47 34a15 15 0 0 1-26 9" />
+                <path d="M20 51v-8h8" />
+                <path class="accent" d="m34 24-5 8h6l-5 8" />
+              </svg>
+            </div>
+            <h3>Responsiveness</h3>
+            <p>We adapt quickly while staying grounded in a clear, practical plan.</p>
+          </li>
+          <li class="value-card" data-reveal>
+            <div class="emblem bevel-sm">
+              <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                <path d="M14 50h36" />
+                <path d="M20 46v-6" />
+                <path d="M30 46V36" />
+                <path d="M40 46V30" />
+                <path class="accent" d="m18 30 10-9 6 4 12-11" />
+                <path class="accent" d="M40 14h6v6" />
+              </svg>
+            </div>
+            <h3>Growth</h3>
+            <p>Long-term progress is built through continuous learning and improvement.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ Closing CTA band ============ -->
+    <section class="cta-section" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-band bevel-lg on-dark" data-reveal>
+          <div class="band-photo" data-parallax-photo="12" aria-hidden="true">
+            <picture>
+              <source srcset="assets/img/photos/cta-towers.webp" type="image/webp" />
+              <img src="assets/img/photos/cta-towers.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+          <svg class="cta-watermark" viewBox="0 0 200 192" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#mark"></use></svg>
+          <div class="grid-12">
+            <div class="col-8">
+              <p class="eyebrow"><span class="brand-bar" aria-hidden="true"><span></span><span></span><span></span></span>Get started</p>
+              <h2 class="h-section" id="cta-title">Let's build what's next.</h2>
+              <div class="prose">
+                <p>Tell us where you are and where you want to be. We'll come back with an honest view of how we can help.</p>
+                <p>No obligation, and no jargon: just a clear conversation about your goals.</p>
+              </div>
+            </div>
+            <div class="col-4 cta-action">
+              <span class="magnetic" data-magnetic>
+                <a class="btn btn-accent btn-lg" href="contact.html">Connect with us<svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow-right"></use></svg></a>
+              </span>
+            </div>
           </div>
         </div>
-      </section>
-    </main>
+      </div>
+    </section>
+  </main>
 
-    <footer class="site-footer">
-      <div class="container footer-grid">
-        <div>
-          <a class="brand footer-brand" href="index.html">
-            <img class="brand-logo" src="assets/images/metaxur-logo-white.png" alt="Metaxur" width="1031" height="206" />
-          </a>
-          <p class="footer-copy">Professional support for organizations that value thoughtful, sustainable growth.</p>
-        </div>
-        <div>
-          <h3>Explore</h3>
-          <ul class="footer-links">
-            <li><a href="about.html">About</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Contact</h3>
-          <ul class="footer-links">
-            <li><a href="mailto:hello@example.com">hello@example.com</a></li>
-            <li><a href="tel:+910000000000">+91 00000 00000</a></li>
-            <li><span>Placeholder address, City</span></li>
-          </ul>
-        </div>
-      </div>
-      <div class="container footer-bottom">
-        <p>© <span id="year"></span> Metaxur. All rights reserved.</p>
-      </div>
-    </footer>
-  </body>
+  <footer class="site-footer" id="site-footer"></footer>
+</body>
 </html>

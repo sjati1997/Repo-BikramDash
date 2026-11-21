@@ -1,120 +1,194 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Explore the technology services offered by Metaxur." />
-    <meta name="theme-color" content="#fe7620" />
-    <link rel="icon" href="assets/icons/favicon.png" type="image/png" />
-    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
-    <title>Services | Metaxur</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="css/variables.css" />
-    <link rel="stylesheet" href="css/reset.css" />
-    <link rel="stylesheet" href="css/base.css" />
-    <link rel="stylesheet" href="css/components.css" />
-    <link rel="stylesheet" href="css/sections.css" />
-    <link rel="stylesheet" href="css/animations.css" />
-    <link rel="stylesheet" href="css/responsive.css" />
-    <script src="data/organization.js" defer></script>
-    <script src="js/navigation.js" defer></script>
-    <script src="js/animations.js" defer></script>
-    <script src="js/main.js" defer></script>
-  </head>
-  <body>
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="index.html" aria-label="Go to homepage">
-          <img class="brand-logo" src="assets/images/metaxur-logo.png" alt="Metaxur" width="1031" height="206" />
-        </a>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Services | Metaxur</title>
+  <meta name="description" content="Strategy advisory, operational support, stakeholder coordination and implementation guidance from Metaxur." />
+  <link rel="canonical" href="https://metaxur.info/services.html" />
+  <meta name="theme-color" content="#fe7620" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Metaxur" />
+  <meta property="og:title" content="Services | Metaxur" />
+  <meta property="og:description" content="Practical support, from plan to delivery." />
+  <meta property="og:url" content="https://metaxur.info/services.html" />
+  <meta property="og:image" content="https://metaxur.info/assets/img/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Services | Metaxur" />
+  <meta name="twitter:description" content="Practical support, from plan to delivery." />
+  <meta name="twitter:image" content="https://metaxur.info/assets/img/og-image.png" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=Saira:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/motion.css" />
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="assets/js/content.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/network-canvas.js" defer></script>
+  <script src="assets/js/effects.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="live-bg" aria-hidden="true"></div>
+  <header class="site-header" id="site-header"></header>
+  <noscript>
+    <nav class="noscript-nav" aria-label="Main">
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="approach.html">Approach</a><a href="contact.html">Contact</a>
+    </nav>
+  </noscript>
 
-        <nav class="site-nav" aria-label="Main navigation">
-          <button class="nav-toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="Toggle navigation menu">
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
+  <main id="main" tabindex="-1">
 
-          <ul class="nav-list" id="primary-navigation">
-            <li><a href="about.html">About</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
+    <!-- ============ Banner ============ -->
+    <section class="page-banner on-dark" aria-labelledby="page-title">
+      <div class="container enter">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#chevron-right"></use></svg></li>
+            <li><span aria-current="page">Services</span></li>
+          </ol>
         </nav>
-
-        <a class="button button-primary header-cta" href="contact.html">Book a consultation</a>
+        <p class="eyebrow"><span class="brand-bar" aria-hidden="true"><span></span><span></span><span></span></span>Services</p>
+        <h1 class="h-banner" id="page-title">Practical support, from plan to delivery<span class="dot">.</span></h1>
+        <p class="lead">Whether you need direction, structure or hands-on help to get something done, we shape the work around your goals.</p>
       </div>
-    </header>
+    </section>
 
-    <main>
-      <section class="page-hero">
-        <div class="container">
-          <div class="page-intro reveal">
-            <p class="eyebrow">Services</p>
-            <h1>Practical support for sustainable growth.</h1>
-            <p>
-              This placeholder services page is structured for future offerings, including strategy, coordination, implementation support, and advisory work tailored to your goals.
-            </p>
+    <!-- ============ What we do (on the live background) ============ -->
+    <section class="section on-dark" style="padding-top:0" aria-labelledby="what-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow"><span class="brand-bar" aria-hidden="true"><span></span><span></span><span></span></span>What we do</p>
+          <h2 class="h-section" id="what-title">Where we add value.</h2>
+          <p class="lead">The kinds of work we take on with clients. Each engagement uses the pieces it needs.</p>
+        </div>
+        <!-- TODO(content): confirm these offerings -->
+        <ul class="hairline-grid spot-grid" data-spotlight role="list" data-reveal>
+          <li class="hairline-cell has-tile">
+            <span class="icon-tile bevel-sm"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#search"></use></svg></span>
+            <h3 class="h-card">Assessment &amp; discovery</h3>
+            <p>A clear picture of where you are today, what is working and what is holding you back.</p>
+          </li>
+          <li class="hairline-cell has-tile">
+            <span class="icon-tile bevel-sm"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#map"></use></svg></span>
+            <h3 class="h-card">Planning &amp; roadmaps</h3>
+            <p>Priorities, milestones and owners agreed up front, so everyone knows what happens next.</p>
+          </li>
+          <li class="hairline-cell has-tile">
+            <span class="icon-tile bevel-sm"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#sliders"></use></svg></span>
+            <h3 class="h-card">Process design</h3>
+            <p>Simpler, more reliable ways of working that your team can run day to day.</p>
+          </li>
+          <li class="hairline-cell has-tile">
+            <span class="icon-tile bevel-sm"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#graduation"></use></svg></span>
+            <h3 class="h-card">Training &amp; enablement</h3>
+            <p>Hands-on support that builds lasting confidence and skills inside your team.</p>
+          </li>
+          <li class="hairline-cell has-tile">
+            <span class="icon-tile bevel-sm"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#life-buoy"></use></svg></span>
+            <h3 class="h-card">Ongoing support</h3>
+            <p>A steady partner after launch, to review progress and adjust as things change.</p>
+          </li>
+          <li class="hairline-cell hairline-cell--cta">
+            <p class="eyebrow" style="color:inherit;margin:0">Not sure where to start?</p>
+            <a class="h-card stretched" href="contact.html">Contact us<svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow-right"></use></svg></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ Light sheet: service cards ============ -->
+    <div class="sheet-wrap">
+      <div class="sheet bevel-lg">
+        <section class="section" aria-labelledby="services-title">
+          <div class="container">
+            <div class="section-head" data-reveal>
+              <p class="eyebrow"><span class="brand-bar" aria-hidden="true"><span></span><span></span><span></span></span>Services</p>
+              <h2 class="h-section" id="services-title">Four ways we work with you.</h2>
+            </div>
+            <!-- TODO(content): confirm the four services and their descriptions -->
+            <div class="service-grid" data-spotlight>
+              <article class="service-card spot-card has-tile" data-spotlight-item data-reveal>
+                <div class="service-card-top">
+                  <span class="icon-tile icon-tile--lg bevel-sm"><svg class="icon icon-lg" aria-hidden="true"><use href="assets/img/icons.svg#compass"></use></svg></span>
+                  <span class="big-num num" aria-hidden="true">01</span>
+                </div>
+                <h3 class="h-card">Strategy advisory</h3>
+                <p>Tailored plans that align business priorities, stakeholder needs and long-term execution.</p>
+                <a class="link-arrow stretched" href="contact.html?topic=Strategy%20advisory">Enquire<span class="visually-hidden"> about strategy advisory</span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow-up-right"></use></svg></a>
+              </article>
+              <article class="service-card spot-card has-tile" data-spotlight-item data-reveal>
+                <div class="service-card-top">
+                  <span class="icon-tile icon-tile--lg bevel-sm"><svg class="icon icon-lg" aria-hidden="true"><use href="assets/img/icons.svg#sliders"></use></svg></span>
+                  <span class="big-num num" aria-hidden="true">02</span>
+                </div>
+                <h3 class="h-card">Operational support</h3>
+                <p>Clear systems and refined processes that help teams work consistently and efficiently.</p>
+                <a class="link-arrow stretched" href="contact.html?topic=Operational%20support">Enquire<span class="visually-hidden"> about operational support</span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow-up-right"></use></svg></a>
+              </article>
+              <article class="service-card spot-card has-tile" data-spotlight-item data-reveal>
+                <div class="service-card-top">
+                  <span class="icon-tile icon-tile--lg bevel-sm"><svg class="icon icon-lg" aria-hidden="true"><use href="assets/img/icons.svg#users"></use></svg></span>
+                  <span class="big-num num" aria-hidden="true">03</span>
+                </div>
+                <h3 class="h-card">Stakeholder coordination</h3>
+                <p>Better communication across teams, partners and leadership to keep momentum aligned.</p>
+                <a class="link-arrow stretched" href="contact.html?topic=Stakeholder%20coordination">Enquire<span class="visually-hidden"> about stakeholder coordination</span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow-up-right"></use></svg></a>
+              </article>
+              <article class="service-card spot-card has-tile" data-spotlight-item data-reveal>
+                <div class="service-card-top">
+                  <span class="icon-tile icon-tile--lg bevel-sm"><svg class="icon icon-lg" aria-hidden="true"><use href="assets/img/icons.svg#route"></use></svg></span>
+                  <span class="big-num num" aria-hidden="true">04</span>
+                </div>
+                <h3 class="h-card">Implementation guidance</h3>
+                <p>Practical action plans that move ideas from concept into measurable outcomes.</p>
+                <a class="link-arrow stretched" href="contact.html?topic=Implementation%20guidance">Enquire<span class="visually-hidden"> about implementation guidance</span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow-up-right"></use></svg></a>
+              </article>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ============ Closing CTA band ============ -->
+    <section class="cta-section" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-band bevel-lg on-dark" data-reveal>
+          <div class="band-photo" data-parallax-photo="12" aria-hidden="true">
+            <picture>
+              <source srcset="assets/img/photos/cta-towers.webp" type="image/webp" />
+              <img src="assets/img/photos/cta-towers.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+          <svg class="cta-watermark" viewBox="0 0 200 192" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#mark"></use></svg>
+          <div class="grid-12">
+            <div class="col-8">
+              <p class="eyebrow"><span class="brand-bar" aria-hidden="true"><span></span><span></span><span></span></span>Get started</p>
+              <h2 class="h-section" id="cta-title">Let's build what's next.</h2>
+              <div class="prose">
+                <p>Tell us where you are and where you want to be. We'll come back with an honest view of how we can help.</p>
+                <p>No obligation, and no jargon: just a clear conversation about your goals.</p>
+              </div>
+            </div>
+            <div class="col-4 cta-action">
+              <span class="magnetic" data-magnetic>
+                <a class="btn btn-accent btn-lg" href="contact.html">Connect with us<svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow-right"></use></svg></a>
+              </span>
+            </div>
           </div>
         </div>
-      </section>
-
-      <section class="section-shell page-content">
-        <div class="container card-grid values-grid">
-          <article class="service-card reveal">
-            <span class="card-icon" aria-hidden="true">01</span>
-            <h3>Strategy Advisory</h3>
-            <p>Tailored plans to align business priorities, stakeholder needs, and long-term execution.</p>
-          </article>
-          <article class="service-card reveal">
-            <span class="card-icon" aria-hidden="true">02</span>
-            <h3>Operational Support</h3>
-            <p>Clear systems and refined processes that help teams work consistently and efficiently.</p>
-          </article>
-          <article class="service-card reveal">
-            <span class="card-icon" aria-hidden="true">03</span>
-            <h3>Stakeholder Coordination</h3>
-            <p>Better communication across teams, partners, and leadership to keep momentum aligned.</p>
-          </article>
-          <article class="service-card reveal">
-            <span class="card-icon" aria-hidden="true">04</span>
-            <h3>Implementation Guidance</h3>
-            <p>Practical action plans that move ideas from concept into measurable outcomes.</p>
-          </article>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-grid">
-        <div>
-          <a class="brand footer-brand" href="index.html">
-            <img class="brand-logo" src="assets/images/metaxur-logo-white.png" alt="Metaxur" width="1031" height="206" />
-          </a>
-          <p class="footer-copy">Professional support for organizations that value thoughtful, sustainable growth.</p>
-        </div>
-        <div>
-          <h3>Explore</h3>
-          <ul class="footer-links">
-            <li><a href="about.html">About</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Contact</h3>
-          <ul class="footer-links">
-            <li><a href="mailto:hello@example.com">hello@example.com</a></li>
-            <li><a href="tel:+910000000000">+91 00000 00000</a></li>
-            <li><span>Placeholder address, City</span></li>
-          </ul>
-        </div>
       </div>
-      <div class="container footer-bottom">
-        <p>© <span id="year"></span> Metaxur. All rights reserved.</p>
-      </div>
-    </footer>
-  </body>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+</body>
 </html>

@@ -1,0 +1,2 @@
+# Apache only: serve the branded 404 page. Other hosts have their own setting.
+ErrorDocument 404 /404.html

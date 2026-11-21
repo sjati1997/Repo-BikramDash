@@ -1,148 +1,173 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Contact Metaxur to discuss a technology project or inquiry." />
-    <meta name="theme-color" content="#fe7620" />
-    <link rel="icon" href="assets/icons/favicon.png" type="image/png" />
-    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
-    <title>Contact | Metaxur</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="css/variables.css" />
-    <link rel="stylesheet" href="css/reset.css" />
-    <link rel="stylesheet" href="css/base.css" />
-    <link rel="stylesheet" href="css/components.css" />
-    <link rel="stylesheet" href="css/sections.css" />
-    <link rel="stylesheet" href="css/animations.css" />
-    <link rel="stylesheet" href="css/responsive.css" />
-    <script src="data/organization.js" defer></script>
-    <script src="js/navigation.js" defer></script>
-    <script src="js/animations.js" defer></script>
-    <script src="js/main.js" defer></script>
-    <script src="js/contact.js" defer></script>
-  </head>
-  <body>
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="index.html" aria-label="Go to homepage">
-          <img class="brand-logo" src="assets/images/metaxur-logo.png" alt="Metaxur" width="1031" height="206" />
-        </a>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact | Metaxur</title>
+  <meta name="description" content="Get in touch with Metaxur to discuss a project, a question or how we can help your organization." />
+  <link rel="canonical" href="https://metaxur.info/contact.html" />
+  <meta name="theme-color" content="#fe7620" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Metaxur" />
+  <meta property="og:title" content="Contact | Metaxur" />
+  <meta property="og:description" content="Let's start a conversation." />
+  <meta property="og:url" content="https://metaxur.info/contact.html" />
+  <meta property="og:image" content="https://metaxur.info/assets/img/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Contact | Metaxur" />
+  <meta name="twitter:description" content="Let's start a conversation." />
+  <meta name="twitter:image" content="https://metaxur.info/assets/img/og-image.png" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=Saira:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/motion.css" />
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="assets/js/content.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/network-canvas.js" defer></script>
+  <script src="assets/js/effects.js" defer></script>
+  <script src="assets/js/contact-form.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="live-bg" aria-hidden="true"></div>
+  <header class="site-header" id="site-header"></header>
+  <noscript>
+    <nav class="noscript-nav" aria-label="Main">
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="approach.html">Approach</a><a href="contact.html">Contact</a>
+    </nav>
+  </noscript>
 
-        <nav class="site-nav" aria-label="Main navigation">
-          <button class="nav-toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="Toggle navigation menu">
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
+  <main id="main" tabindex="-1">
 
-          <ul class="nav-list" id="primary-navigation">
-            <li><a href="about.html">About</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
+    <!-- ============ Banner ============ -->
+    <section class="page-banner on-dark" aria-labelledby="page-title">
+      <div class="container enter">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#chevron-right"></use></svg></li>
+            <li><span aria-current="page">Contact</span></li>
+          </ol>
         </nav>
-
-        <a class="button button-primary header-cta" href="contact.html">Book a consultation</a>
+        <p class="eyebrow"><span class="brand-bar" aria-hidden="true"><span></span><span></span><span></span></span>Contact</p>
+        <h1 class="h-banner" id="page-title">Let's start a conversation<span class="dot">.</span></h1>
+        <p class="lead">Tell us a little about what you're working on, and we'll get back to you.</p>
       </div>
-    </header>
+    </section>
 
-    <main>
-      <section class="page-hero">
-        <div class="container">
-          <div class="page-intro reveal">
-            <p class="eyebrow">Contact</p>
-            <h1>Tell us about your goals.</h1>
-            <p>
-              We are happy to respond to general inquiries, project conversations, and future partnership opportunities.
-            </p>
+    <!-- ============ Light sheet: info + form ============ -->
+    <div class="sheet-wrap">
+      <div class="sheet sheet--surface bevel-lg">
+        <section class="section" aria-label="Contact details and form">
+          <div class="container">
+            <div class="contact-layout" data-contact-layout>
+
+              <!-- Filled from content.js; hidden when no contact details exist -->
+              <div class="contact-info" data-reveal>
+                <p class="eyebrow"><span class="brand-bar" aria-hidden="true"><span></span><span></span><span></span></span>Get in touch</p>
+                <h2 class="h-section">Talk to our team.</h2>
+                <p class="lead" style="margin-top:1rem">Reach us directly, or send a message with the form.</p>
+                <ul class="info-rows" role="list" data-contact-rows></ul>
+                <div class="map-frame" data-map hidden></div>
+              </div>
+
+              <div class="contact-form-wrap" data-reveal>
+                <div class="form-card-shadow">
+                  <div class="form-card bevel" data-form-card>
+
+                    <div data-form-view>
+                      <h2 class="h-card">Send us a message</h2>
+                      <p class="muted">Fields marked <span class="req" style="color:var(--brand-2)">*</span> are required.</p>
+
+                      <div class="form-banner" role="alert" tabindex="-1" data-form-error hidden>
+                        <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#alert-circle"></use></svg>
+                        <p data-form-error-text></p>
+                      </div>
+
+                      <form novalidate data-contact-form>
+                        <div class="form-grid">
+                          <div class="field">
+                            <label for="name">Name <span class="req" aria-hidden="true">*</span></label>
+                            <input id="name" name="name" type="text" autocomplete="name" required aria-required="true" aria-describedby="name-error" />
+                            <p class="field-error" id="name-error"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#alert-circle"></use></svg><span></span></p>
+                          </div>
+                          <div class="field">
+                            <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+                            <input id="email" name="email" type="email" autocomplete="email" required aria-required="true" aria-describedby="email-error" />
+                            <p class="field-error" id="email-error"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#alert-circle"></use></svg><span></span></p>
+                          </div>
+                          <div class="field">
+                            <label for="phone">Phone</label>
+                            <input id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-error" />
+                            <p class="field-error" id="phone-error"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#alert-circle"></use></svg><span></span></p>
+                          </div>
+                          <div class="field">
+                            <label for="topic">What can we help you with? <span class="req" aria-hidden="true">*</span></label>
+                            <div class="select-wrap">
+                              <select id="topic" name="topic" required aria-required="true" aria-describedby="topic-error">
+                                <option value="">Choose a topic</option>
+                                <option>Strategy advisory</option>
+                                <option>Operational support</option>
+                                <option>Stakeholder coordination</option>
+                                <option>Implementation guidance</option>
+                                <option>Something else</option>
+                              </select>
+                              <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#chevron-down"></use></svg>
+                            </div>
+                            <p class="field-error" id="topic-error"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#alert-circle"></use></svg><span></span></p>
+                          </div>
+                          <div class="field field--full">
+                            <label for="message">Message <span class="req" aria-hidden="true">*</span></label>
+                            <textarea id="message" name="message" maxlength="5000" required aria-required="true" aria-describedby="message-error message-count"></textarea>
+                            <div class="field-meta"><span id="message-count" data-counter aria-live="polite">0 / 5,000</span></div>
+                            <p class="field-error" id="message-error"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#alert-circle"></use></svg><span></span></p>
+                          </div>
+                        </div>
+
+                        <!-- Honeypot: hidden from people, tempting to bots -->
+                        <div class="hp-field" aria-hidden="true">
+                          <label for="company_website">Leave this field empty</label>
+                          <input id="company_website" name="company_website" type="text" tabindex="-1" autocomplete="off" />
+                        </div>
+
+                        <div class="form-actions">
+                          <p class="form-note">We reply within [response time].</p> <!-- TODO(content) -->
+                          <button class="btn btn-primary btn-lg" type="submit" data-submit>
+                            <span data-submit-label>Send message</span>
+                            <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow-right"></use></svg>
+                          </button>
+                        </div>
+                      </form>
+                    </div>
+
+                    <div class="form-success" data-form-success tabindex="-1" hidden>
+                      <span class="icon-tile icon-tile--xl bevel-sm"><svg class="icon icon-lg" aria-hidden="true"><use href="assets/img/icons.svg#check"></use></svg></span>
+                      <h2 class="h-card">Thank you — message sent.</h2>
+                      <p>We've received your message and will be in touch soon.</p>
+                      <button class="btn btn-outline btn-lg" type="button" data-form-reset>Send another message</button>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+
+            </div>
           </div>
-        </div>
-      </section>
-
-      <section class="section-shell page-content">
-        <div class="container contact-layout">
-          <aside class="contact-card reveal" data-reveal="left">
-            <h3>Contact information</h3>
-            <ul class="contact-list">
-              <li><a href="mailto:hello@example.com">hello@example.com</a></li>
-              <li><a href="tel:+910000000000">+91 00000 00000</a></li>
-              <li><span>Placeholder address, City, Country</span></li>
-              <li><span>Monday to Friday, 9:00 AM – 6:00 PM</span></li>
-            </ul>
-          </aside>
-
-          <div class="contact-card reveal" data-reveal="right">
-            <h3>Send a message</h3>
-            <form class="contact-form" novalidate>
-              <div class="field-row">
-                <div class="field-group">
-                  <label for="name">Name *</label>
-                  <input id="name" name="name" type="text" autocomplete="name" required />
-                </div>
-                <div class="field-group">
-                  <label for="email">Email *</label>
-                  <input id="email" name="email" type="email" autocomplete="email" required />
-                </div>
-              </div>
-
-              <div class="field-row">
-                <div class="field-group">
-                  <label for="phone">Phone</label>
-                  <input id="phone" name="phone" type="tel" autocomplete="tel" />
-                </div>
-                <div class="field-group">
-                  <label for="subject">Subject</label>
-                  <input id="subject" name="subject" type="text" />
-                </div>
-              </div>
-
-              <div class="field-group">
-                <label for="message">Message *</label>
-                <textarea id="message" name="message" required></textarea>
-              </div>
-
-              <div class="form-status" aria-live="polite"></div>
-
-              <div class="form-actions">
-                <button class="button button-primary" type="submit">Send message</button>
-              </div>
-            </form>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-grid">
-        <div>
-          <a class="brand footer-brand" href="index.html">
-            <img class="brand-logo" src="assets/images/metaxur-logo-white.png" alt="Metaxur" width="1031" height="206" />
-          </a>
-          <p class="footer-copy">Professional support for organizations that value thoughtful, sustainable growth.</p>
-        </div>
-        <div>
-          <h3>Explore</h3>
-          <ul class="footer-links">
-            <li><a href="about.html">About</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Contact</h3>
-          <ul class="footer-links">
-            <li><a href="mailto:hello@example.com">hello@example.com</a></li>
-            <li><a href="tel:+910000000000">+91 00000 00000</a></li>
-            <li><span>Placeholder address, City</span></li>
-          </ul>
-        </div>
+        </section>
       </div>
-      <div class="container footer-bottom">
-        <p>© <span id="year"></span> Metaxur. All rights reserved.</p>
-      </div>
-    </footer>
-  </body>
+    </div>
+
+    <div style="height:5rem" aria-hidden="true"></div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+</body>
 </html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Page not found | Metaxur</title>
+  <meta name="description" content="The page you were looking for could not be found." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#fe7620" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=Saira:wght@500;600;700&display=swap" />
+  <!-- Root-relative paths so this page works at any missing URL depth -->
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <link rel="stylesheet" href="/assets/css/motion.css" />
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="/assets/js/content.js" defer></script>
+  <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/network-canvas.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="live-bg" aria-hidden="true"></div>
+  <header class="site-header" id="site-header"></header>
+  <noscript>
+    <nav class="noscript-nav" aria-label="Main">
+      <a href="/index.html">Home</a><a href="/about.html">About</a><a href="/services.html">Services</a><a href="/approach.html">Approach</a><a href="/contact.html">Contact</a>
+    </nav>
+  </noscript>
+
+  <main id="main" tabindex="-1">
+    <section class="page-banner not-found on-dark" aria-labelledby="page-title">
+      <div class="container enter">
+        <p class="big-num num" aria-hidden="true">404</p>
+        <h1 class="h-banner" id="page-title">Page not found<span class="dot">.</span></h1>
+        <p class="lead" style="margin-top:1.25rem">The page you were looking for has moved or doesn't exist.</p>
+        <div class="btn-group" style="margin-top:2rem">
+          <a class="btn btn-accent btn-lg" href="/index.html">Back to home<svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#arrow-right"></use></svg></a>
+          <a class="btn btn-outline-light btn-lg" href="/contact.html">Contact us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

@@ -1,0 +1,235 @@
+/* ==========================================================================
+   Motion: keyframes, reveal states, entrances, spotlight, steps.
+   Easing var(--ease) = cubic-bezier(0.22, 1, 0.36, 1), default 0.6s.
+   ========================================================================== */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+@keyframes pop {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+@keyframes ring {
+  0% { transform: scale(0.85); opacity: 0; }
+  30% { opacity: 0.9; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+@keyframes fill-x { to { transform: scaleX(1); } }
+@keyframes fill-y { to { transform: scaleY(1); } }
+
+@keyframes flow {
+  from { background-position: 0% 0; }
+  to { background-position: -200% 0; }
+}
+
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* ---------- Scroll reveal ----------
+   Content is only hidden once JS has put .js on <html>, so it stays visible
+   if scripts fail. */
+
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity var(--duration) var(--ease),
+    transform var(--duration) var(--ease);
+  transition-delay: var(--delay, 0s);
+}
+
+.js [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Hero and banner entrances (CSS only, no JS needed) ---------- */
+
+.enter > * {
+  animation: rise 0.7s var(--ease) backwards;
+}
+
+.enter > :nth-child(2) { animation-delay: 80ms; }
+.enter > :nth-child(3) { animation-delay: 160ms; }
+.enter > :nth-child(4) { animation-delay: 240ms; }
+.enter > :nth-child(5) { animation-delay: 300ms; }
+
+.page-banner .enter > :nth-child(2) { animation-delay: 60ms; }
+.page-banner .enter > :nth-child(3) { animation-delay: 120ms; }
+.page-banner .enter > :nth-child(4) { animation-delay: 180ms; }
+
+.enter-late {
+  animation: rise 0.7s var(--ease) 200ms backwards;
+}
+
+.scroll-cue .icon {
+  animation: bounce 1.6s ease-in-out infinite;
+}
+
+/* ---------- Spotlight ---------- */
+
+/* Card: soft orange fill + 1px border glow that follow the cursor */
+.spot-card {
+  isolation: isolate;
+}
+
+.spot-card::before,
+.spot-card::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+
+.spot-card::before {
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgb(254 118 32 / 0.07),
+    transparent 60%
+  );
+}
+
+.spot-card::after {
+  inset: -1px;
+  padding: 1px;
+  background: radial-gradient(
+    260px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    var(--brand-2),
+    transparent 60%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+[data-spotlight]:hover .spot-card::before,
+[data-spotlight]:hover .spot-card::after {
+  opacity: 1;
+}
+
+/* Grid: hairline dividers light up near the cursor */
+.spot-grid {
+  background:
+    radial-gradient(
+      240px circle at var(--spot-x, -999px) var(--spot-y, -999px),
+      var(--brand-2),
+      transparent 70%
+    ),
+    var(--border);
+}
+
+/* Glow: band-wide peach wash */
+.spot-glow {
+  position: relative;
+}
+
+.spot-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    520px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgb(255 178 122 / 0.16),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
+  pointer-events: none;
+}
+
+.spot-glow:hover::after {
+  opacity: 1;
+}
+
+/* Parallax photos inside bands */
+.band-photo {
+  transform: translate3d(var(--shift-x, 0px), var(--shift-y, 0px), 0);
+}
+
+/* ---------- Approach step sequence ---------- */
+
+.step.is-active .step-tile {
+  animation: pop 0.5s var(--ease);
+}
+
+.step.is-active .step-ring {
+  animation: ring 0.9s var(--ease);
+}
+
+.step.is-linked .step-line::after {
+  animation:
+    fill-y 0.75s linear forwards,
+    flow 2.4s linear infinite;
+}
+
+@media (min-width: 1024px) {
+  .step.is-linked .step-line::after {
+    animation:
+      fill-x 0.75s linear forwards,
+      flow 2.4s linear infinite;
+  }
+}
+
+/* Contact form swap */
+.swap-in {
+  animation: swap-in 0.5s var(--ease);
+}
+
+/* ---------- Reduced motion ----------
+   No movement; everything is shown in its final state. */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .step-tile {
+    background: var(--brand);
+    color: var(--ink);
+  }
+
+  .step-title {
+    opacity: 1;
+  }
+
+  .step-line::after {
+    transform: none !important;
+  }
+}
