@@ -12,7 +12,8 @@ window.SITE = {
   name: "Metaxur",
   legalName: "Metaxur", // TODO(content): registered legal name for the © line
   url: "https://metaxur.info",
-  logo: "assets/img/metaxur-logo.png",
+  logo: "assets/img/metaxur-logo.png", // black text, for light backgrounds
+  logoLight: "assets/img/metaxur-logo-white.png", // white text, for dark backgrounds
   tagline: "[Metaxur tagline]", // TODO(content)
   description:
     "[One or two sentences on what Metaxur does and who it serves.]", // TODO(content)

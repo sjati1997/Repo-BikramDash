@@ -50,7 +50,8 @@
     header.innerHTML = `
       <div class="container header-inner">
         <a class="header-logo" href="${at("index.html")}" aria-label="${esc(SITE.name || "Home")} — home">
-          <img src="${esc(at(SITE.logo))}" alt="${esc(SITE.name || "")}" width="1031" height="206" />
+          <img class="logo-light" src="${esc(at(SITE.logoLight || SITE.logo))}" alt="${esc(SITE.name || "")}" width="1031" height="206" />
+          <img class="logo-dark" src="${esc(at(SITE.logo))}" alt="" width="1031" height="206" />
         </a>
         <nav class="nav-desktop" aria-label="Main">
           <ul>
@@ -72,7 +73,7 @@
               ${nav
                 .map(
                   (item, i) =>
-                    `<li style="--i:${i}"><a class="nav-link-lg" href="${esc(at(item.href))}"${current(item.href)}>${esc(item.label)}${icon("chevron-right")}</a></li>`
+                    `<li style="--i:${i}"><a class="nav-link-lg" href="${esc(at(item.href))}"${current(item.href)}><span class="num" aria-hidden="true">0${i + 1}</span>${esc(item.label)}${icon("chevron-right")}</a></li>`
                 )
                 .join("")}
             </ul>
@@ -83,11 +84,16 @@
         </div>
       </div>`;
 
-    setupMenu(header);
+    const update = () =>
+      header.classList.toggle(
+        "is-solid",
+        window.scrollY > 12 || header.querySelector(".mobile-menu.is-open") !== null
+      );
+    header.updateSolid = update;
 
-    const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    setupMenu(header);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
   }
 
   function setupMenu(header) {
@@ -99,6 +105,7 @@
       toggle.setAttribute("aria-expanded", String(open));
       toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
       menu.classList.toggle("is-open", open);
+      if (header.updateSolid) header.updateSolid();
       if (open) {
         const first = menu.querySelector("a");
         // Wait for visibility to switch on before moving focus.
@@ -132,15 +139,13 @@
     const social = SITE.social || [];
     const rows = CONTACT_ROWS.filter((row) => contact[row.key]);
 
+    const heading = (text) => `<p class="footer-heading"><span class="marker" aria-hidden="true"></span>${text}</p>`;
+
     footer.innerHTML = `
-      <div class="brand-rule" aria-hidden="true"><span></span><span></span><span></span></div>
-      <div class="footer-glow footer-glow--1" aria-hidden="true"></div>
-      <div class="footer-glow footer-glow--2" aria-hidden="true"></div>
-      <svg class="footer-watermark" viewBox="0 0 200 192" aria-hidden="true" focusable="false"><use href="${SPRITE}#mark"></use></svg>
       <div class="container footer-main">
         <div class="footer-brand">
-          <a class="footer-logo bevel-sm" href="${at("index.html")}" aria-label="${esc(SITE.name || "Home")} — home">
-            <img src="${esc(at(SITE.logo))}" alt="${esc(SITE.name || "")}" width="1031" height="206" loading="lazy" />
+          <a class="footer-logo" href="${at("index.html")}" aria-label="${esc(SITE.name || "Home")} — home">
+            <img src="${esc(at(SITE.logoLight || SITE.logo))}" alt="${esc(SITE.name || "")}" width="1031" height="206" loading="lazy" />
           </a>
           ${SITE.tagline ? `<p class="footer-tagline">${esc(SITE.tagline)}</p>` : ""}
           ${SITE.description ? `<p class="footer-desc">${esc(SITE.description)}</p>` : ""}
@@ -156,13 +161,13 @@
           }
         </div>
         <nav class="footer-explore" aria-label="Footer">
-          <p class="footer-heading">Explore</p>
+          ${heading("Explore")}
           <ul class="footer-links">
             ${nav.map((item) => `<li><a href="${esc(at(item.href))}">${esc(item.label)}</a></li>`).join("")}
           </ul>
         </nav>
         <div class="footer-contact">
-          <p class="footer-heading">Contact</p>
+          ${heading("Contact")}
           ${
             rows.length
               ? `<ul class="footer-contact-list">${rows
@@ -178,7 +183,8 @@
           <p>© <span data-year></span> ${esc(SITE.legalName || SITE.name || "")}. All rights reserved.</p>
           <a href="#top">Back to top ${icon("arrow-up", "icon-sm")}</a>
         </div>
-      </div>`;
+      </div>
+      <p class="footer-wordmark" aria-hidden="true">METAXUR</p>`;
   }
 
   /* ---------- Contact page details ---------- */

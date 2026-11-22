@@ -3,10 +3,9 @@
    state, success swap and error banner for the contact form.
 
    FORM_ENDPOINT is the only setting. It points at this site's own PHP
-   endpoint (api/contact.php), which answers "not configured" until mail
-   delivery is set up there. TODO(owner): choose how messages should be
-   delivered (your own mail server via api/contact.php, or a form service)
-   and point this at it.
+   endpoint (api/contact.php), which emails each enquiry through Resend
+   once RESEND_API_KEY, ADMIN_EMAIL and CONTACT_FROM_EMAIL are set
+   (see .env.example).
    ========================================================================== */
 
 const FORM_ENDPOINT = "api/contact.php";
@@ -158,7 +157,8 @@ const FORM_ENDPOINT = "api/contact.php";
 
     setSending(true);
     try {
-      const data = new FormData(form);
+      // URL-encoded so both the PHP endpoint and the Node server read it.
+      const data = new URLSearchParams(new FormData(form));
       data.append("elapsed_seconds", String(Math.round(seconds)));
       const response = await fetch(FORM_ENDPOINT, {
         method: "POST",
@@ -176,6 +176,17 @@ const FORM_ENDPOINT = "api/contact.php";
         form.reset();
         updateCounter();
       } else {
+        // Server-side validation: mark the fields it rejected.
+        if (payload.errors && typeof payload.errors === "object") {
+          Object.entries(payload.errors).forEach(([name, text]) => {
+            const input = form.elements[name];
+            const errorEl = input && document.getElementById(`${input.id}-error`);
+            if (!input || !errorEl) return;
+            input.closest(".field").classList.add("is-invalid");
+            input.setAttribute("aria-invalid", "true");
+            errorEl.querySelector("span").textContent = text;
+          });
+        }
         showError(payload.message || "Sorry, your message couldn't be sent. Please try again in a moment.");
       }
     } catch (_) {

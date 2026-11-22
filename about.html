@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=Saira:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Saira:wght@500;600;700&display=swap" />
   <link rel="stylesheet" href="assets/css/tokens.css" />
   <link rel="stylesheet" href="assets/css/base.css" />
   <link rel="stylesheet" href="assets/css/components.css" />
@@ -56,7 +56,7 @@
             <li><span aria-current="page">About</span></li>
           </ol>
         </nav>
-        <p class="eyebrow"><span class="brand-bar" aria-hidden="true"><span></span><span></span><span></span></span>About Metaxur</p>
+        <p class="eyebrow"><span class="marker" aria-hidden="true"></span>About Metaxur</p>
         <h1 class="h-banner" id="page-title">Built on clarity<span class="dot">.</span> Driven by progress<span class="dot">.</span></h1>
         <p class="lead">We help people and organizations navigate change with confidence, transparency and practical support.</p>
       </div>
@@ -64,14 +64,14 @@
 
     <!-- ============ Light sheet: about + fact box ============ -->
     <div class="sheet-wrap">
-      <div class="sheet bevel-lg">
+      <div class="sheet">
         <section class="section" aria-labelledby="about-title">
           <div class="container">
             <div class="grid-12" style="align-items:center">
               <div class="col-5" data-reveal>
-                <div class="tilt" data-tilt="8">
+                <div class="photo-wrap">
                   <div class="photo-shadow">
-                    <div class="photo-frame bevel" data-glare>
+                    <div class="photo-frame bevel">
                       <picture>
                         <source srcset="assets/img/photos/about-studio.webp" type="image/webp" />
                         <img src="assets/img/photos/about-studio.jpg" alt="" width="1200" height="1500" loading="lazy" decoding="async" />
@@ -87,7 +87,7 @@
                 </div>
               </div>
               <div class="col-7" data-reveal>
-                <p class="eyebrow"><span class="brand-bar" aria-hidden="true"><span></span><span></span><span></span></span>Who we are</p>
+                <p class="eyebrow"><span class="marker" aria-hidden="true"></span>Who we are</p>
                 <h2 class="h-section" id="about-title">A partner for clear, lasting progress.</h2>
                 <!-- TODO(content): Metaxur's story, leadership and operating philosophy -->
                 <div class="prose" style="margin-top:1.5rem">
@@ -119,17 +119,17 @@
     <section class="section on-dark" aria-labelledby="purpose-title">
       <div class="container">
         <div class="section-head" data-reveal>
-          <p class="eyebrow"><span class="brand-bar" aria-hidden="true"><span></span><span></span><span></span></span>Purpose</p>
+          <p class="eyebrow"><span class="marker" aria-hidden="true"></span>Purpose</p>
           <h2 class="h-section" id="purpose-title">Why we exist.</h2>
         </div>
 
         <div class="pillar-grid">
-          <article class="pillar-card has-tile" data-reveal>
+          <article class="pillar-card has-tile extrude" data-reveal>
             <span class="icon-tile icon-tile--lg bevel-sm"><svg class="icon icon-lg" aria-hidden="true"><use href="assets/img/icons.svg#eye"></use></svg></span>
             <h3 class="h-card">Our vision</h3>
             <p>To be a trusted long-term partner, building lasting relationships rooted in integrity, clarity and practical results for the people and organizations we serve.</p>
           </article>
-          <article class="pillar-card has-tile" data-reveal>
+          <article class="pillar-card has-tile extrude" data-reveal>
             <span class="icon-tile icon-tile--lg bevel-sm"><svg class="icon icon-lg" aria-hidden="true"><use href="assets/img/icons.svg#flag"></use></svg></span>
             <h3 class="h-card">Our mission</h3>
             <p>To enable thoughtful progress by helping organizations turn complex challenges into clear actions that support sustainable growth.</p>
@@ -138,8 +138,8 @@
 
         <h2 class="h-section values-title" id="values-title" data-reveal>Our values</h2>
         <ul class="value-grid" role="list" aria-labelledby="values-title">
-          <li class="value-card" data-reveal>
-            <div class="emblem bevel-sm">
+          <li class="value-card extrude" data-reveal>
+            <div class="emblem hex">
               <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
                 <path d="M32 12 46 18v12c0 10-6 17-14 21-8-4-14-11-14-21V18Z" />
                 <path class="accent" d="m26 31 5 5 9-10" />
@@ -148,8 +148,8 @@
             <h3>Integrity</h3>
             <p>Honest communication and dependable action form the basis of trust.</p>
           </li>
-          <li class="value-card" data-reveal>
-            <div class="emblem bevel-sm">
+          <li class="value-card extrude" data-reveal>
+            <div class="emblem hex">
               <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
                 <circle cx="29" cy="29" r="12" />
                 <path d="m38 38 10 10" />
@@ -159,8 +159,8 @@
             <h3>Clarity</h3>
             <p>Clear priorities help teams move forward with confidence and purpose.</p>
           </li>
-          <li class="value-card" data-reveal>
-            <div class="emblem bevel-sm">
+          <li class="value-card extrude" data-reveal>
+            <div class="emblem hex">
               <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
                 <path d="M17 30a15 15 0 0 1 26-9" />
                 <path d="M44 13v8h-8" />
@@ -172,8 +172,8 @@
             <h3>Responsiveness</h3>
             <p>We adapt quickly while staying grounded in a clear, practical plan.</p>
           </li>
-          <li class="value-card" data-reveal>
-            <div class="emblem bevel-sm">
+          <li class="value-card extrude" data-reveal>
+            <div class="emblem hex">
               <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
                 <path d="M14 50h36" />
                 <path d="M20 46v-6" />
@@ -192,29 +192,26 @@
 
     <!-- ============ Closing CTA band ============ -->
     <section class="cta-section" aria-labelledby="cta-title">
-      <div class="container">
-        <div class="cta-band bevel-lg on-dark" data-reveal>
-          <div class="band-photo" data-parallax-photo="12" aria-hidden="true">
-            <picture>
-              <source srcset="assets/img/photos/cta-towers.webp" type="image/webp" />
-              <img src="assets/img/photos/cta-towers.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async" />
-            </picture>
+      <div class="cta-panel chevron-top">
+        <div class="container cta-inner">
+          <div data-reveal>
+            <p class="eyebrow"><span class="marker" aria-hidden="true"></span>Get started</p>
+            <h2 class="h-section" id="cta-title">Let's build what's next<span class="dot">.</span></h2>
+            <div class="prose">
+              <p>Tell us where you are and where you want to be. We'll come back with an honest view of how we can help.</p>
+              <p>No obligation, and no jargon: just a clear conversation about your goals.</p>
+            </div>
+            <div class="btn-group">
+              <a class="btn btn-primary btn-lg" href="contact.html">Connect with us<svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow-right"></use></svg></a>
+              <a class="link-arrow" href="services.html">Explore our services<svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow-right"></use></svg></a>
+            </div>
           </div>
-          <svg class="cta-watermark" viewBox="0 0 200 192" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#mark"></use></svg>
-          <div class="grid-12">
-            <div class="col-8">
-              <p class="eyebrow"><span class="brand-bar" aria-hidden="true"><span></span><span></span><span></span></span>Get started</p>
-              <h2 class="h-section" id="cta-title">Let's build what's next.</h2>
-              <div class="prose">
-                <p>Tell us where you are and where you want to be. We'll come back with an honest view of how we can help.</p>
-                <p>No obligation, and no jargon: just a clear conversation about your goals.</p>
-              </div>
-            </div>
-            <div class="col-4 cta-action">
-              <span class="magnetic" data-magnetic>
-                <a class="btn btn-accent btn-lg" href="contact.html">Connect with us<svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow-right"></use></svg></a>
-              </span>
-            </div>
+          <div class="cta-art" aria-hidden="true" data-reveal>
+            <svg viewBox="-20 -40 240 280" focusable="false">
+              <path class="outline" d="M100 -28 208.25 34.5v125L100 222-8.25 159.5v-125Z" />
+              <path class="outline" d="M100 -12 194.4 42.5v109L100 206 5.6 151.5v-109Z" opacity=".45" />
+              <use class="fill" href="assets/img/icons.svg#mark" x="30" y="30" width="140" height="134" />
+            </svg>
           </div>
         </div>
       </div>

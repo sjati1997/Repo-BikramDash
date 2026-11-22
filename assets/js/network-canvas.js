@@ -1,13 +1,18 @@
 /* ==========================================================================
-   network-canvas.js — drifting nodes that link when close, drawn on the
-   fixed live background. Nodes near the mouse are pulled gently toward it
-   and link to it in peach. Paused when hidden; one still frame under
-   reduced motion.
+   network-canvas.js — "lattice sparks".
+   The fixed background draws an isometric lattice in CSS (tokens.css,
+   --lattice: triangle side 48px). This canvas sends short orange sparks
+   along that lattice: each travels one edge at a time and, at every
+   junction, carries on straight or turns onto another of the six lattice
+   directions. Lattice points near the mouse light up.
+   Paused when the tab is hidden; not drawn at all under reduced motion
+   (the static lattice remains).
    ========================================================================== */
 
 (() => {
   const host = document.querySelector(".live-bg");
   if (!host) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const canvas = document.createElement("canvas");
   canvas.setAttribute("aria-hidden", "true");
@@ -15,39 +20,49 @@
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  const MAX_SPEED = 0.35;
-  const LINK_DIST = 150;
-  const CURSOR_DIST = 190;
-  // Mostly white, a few peach (--highlight) and light orange — all read on --ink.
-  const COLORS = [
-    "255,255,255", "255,255,255", "255,255,255", "255,255,255", "255,255,255",
-    "255,178,122",
-    "255,206,170"
+  // Lattice geometry — must match --lattice in tokens.css.
+  const L = 48; // edge length (and vertical spacing)
+  const HW = 41.569; // half tile width = L·cos30°
+  // Six directions: up, down, and the four 30° diagonals. Every edge is L long.
+  const DIRS = [
+    [0, -L], [0, L],
+    [HW, -L / 2], [HW, L / 2],
+    [-HW, -L / 2], [-HW, L / 2]
   ];
+  const SPEED = 0.9; // px per frame
+  const TRAIL = 28; // points kept per spark
+  const CURSOR_R = 170;
+  const COLORS = ["254,118,32", "254,118,32", "255,178,122"];
 
   let width = 0;
   let height = 0;
   let dpr = 1;
-  let nodes = [];
+  let sparks = [];
   let frame = 0;
-  let visible = true;
   const cursor = { x: 0, y: 0, active: false };
 
-  const rand = (min, max) => min + Math.random() * (max - min);
+  const rand = (n) => Math.floor(Math.random() * n);
 
-  function makeNodes() {
-    const count = Math.round(Math.min(110, Math.max(28, (width * height) / 13000)));
-    nodes = Array.from({ length: count }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: rand(-MAX_SPEED, MAX_SPEED),
-      vy: rand(-MAX_SPEED, MAX_SPEED),
-      r: rand(0.8, 2.4),
-      c: COLORS[Math.floor(Math.random() * COLORS.length)]
-    }));
+  // A random lattice node inside the viewport.
+  function randomNode() {
+    const i = rand(Math.ceil(width / HW) + 1);
+    const j = rand(Math.ceil(height / L) + 1);
+    return { x: i * HW, y: j * L + (i % 2 ? L / 2 : 0) };
+  }
+
+  function makeSpark() {
+    const node = randomNode();
+    return {
+      x: node.x,
+      y: node.y,
+      from: { ...node },
+      dir: rand(DIRS.length),
+      t: Math.random(),
+      trail: [],
+      color: COLORS[rand(COLORS.length)]
+    };
   }
 
   function resize() {
@@ -58,86 +73,96 @@
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    makeNodes();
-    if (reducedMotion) draw();
+    const count = Math.round(Math.min(28, Math.max(8, (width * height) / 45000)));
+    sparks = Array.from({ length: count }, makeSpark);
   }
 
-  function step() {
-    for (const n of nodes) {
-      if (cursor.active) {
-        const dx = cursor.x - n.x;
-        const dy = cursor.y - n.y;
-        const d = Math.hypot(dx, dy);
-        if (d < CURSOR_DIST && d > 0.5) {
-          n.vx += (dx / d) * 0.012;
-          n.vy += (dy / d) * 0.012;
-        }
+  // Opposite direction index (so sparks never double back).
+  const reverse = (d) => (d < 2 ? 1 - d : d < 4 ? d + 2 : d - 2);
+
+  function step(spark) {
+    spark.t += SPEED / L;
+    if (spark.t >= 1) {
+      const [dx, dy] = DIRS[spark.dir];
+      spark.from = { x: spark.from.x + dx, y: spark.from.y + dy };
+      spark.t -= 1;
+      // Carry on straight half the time, otherwise turn (never reverse).
+      if (Math.random() > 0.5) {
+        let next;
+        do {
+          next = rand(DIRS.length);
+        } while (next === reverse(spark.dir));
+        spark.dir = next;
       }
-      const speed = Math.hypot(n.vx, n.vy);
-      if (speed > MAX_SPEED * 1.6) {
-        n.vx *= 0.96;
-        n.vy *= 0.96;
+      const out =
+        spark.from.x < -L * 2 || spark.from.x > width + L * 2 ||
+        spark.from.y < -L * 2 || spark.from.y > height + L * 2;
+      if (out) Object.assign(spark, makeSpark(), { trail: [] });
+    }
+    const [dx, dy] = DIRS[spark.dir];
+    spark.x = spark.from.x + dx * spark.t;
+    spark.y = spark.from.y + dy * spark.t;
+    spark.trail.push({ x: spark.x, y: spark.y });
+    if (spark.trail.length > TRAIL) spark.trail.shift();
+  }
+
+  function drawCursorNodes() {
+    const i0 = Math.max(0, Math.floor((cursor.x - CURSOR_R) / HW));
+    const i1 = Math.ceil((cursor.x + CURSOR_R) / HW);
+    for (let i = i0; i <= i1; i++) {
+      const offset = i % 2 ? L / 2 : 0;
+      const j0 = Math.max(0, Math.floor((cursor.y - CURSOR_R - offset) / L));
+      const j1 = Math.ceil((cursor.y + CURSOR_R - offset) / L);
+      for (let j = j0; j <= j1; j++) {
+        const x = i * HW;
+        const y = j * L + offset;
+        const d = Math.hypot(cursor.x - x, cursor.y - y);
+        if (d > CURSOR_R) continue;
+        const a = (1 - d / CURSOR_R) * 0.8;
+        ctx.fillStyle = `rgba(254,118,32,${a.toFixed(3)})`;
+        // A tiny rhombus (cube face) at each lit node
+        ctx.beginPath();
+        ctx.moveTo(x, y - 2.5);
+        ctx.lineTo(x + 4, y);
+        ctx.lineTo(x, y + 2.5);
+        ctx.lineTo(x - 4, y);
+        ctx.closePath();
+        ctx.fill();
       }
-      n.x += n.vx;
-      n.y += n.vy;
-      if (n.x < -10) n.x = width + 10;
-      else if (n.x > width + 10) n.x = -10;
-      if (n.y < -10) n.y = height + 10;
-      else if (n.y > height + 10) n.y = -10;
     }
   }
 
   function draw() {
     ctx.clearRect(0, 0, width, height);
+    if (cursor.active) drawCursorNodes();
 
-    ctx.lineWidth = 1;
-    for (let i = 0; i < nodes.length; i++) {
-      const a = nodes[i];
-      for (let j = i + 1; j < nodes.length; j++) {
-        const b = nodes[j];
-        const dx = a.x - b.x;
-        const dy = a.y - b.y;
-        if (Math.abs(dx) > LINK_DIST || Math.abs(dy) > LINK_DIST) continue;
-        const d = Math.hypot(dx, dy);
-        if (d < LINK_DIST) {
-          ctx.strokeStyle = `rgba(255,255,255,${((1 - d / LINK_DIST) * 0.22).toFixed(3)})`;
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
-          ctx.stroke();
-        }
+    ctx.lineCap = "round";
+    ctx.lineWidth = 1.5;
+    for (const spark of sparks) {
+      const pts = spark.trail;
+      for (let k = 1; k < pts.length; k++) {
+        const alpha = (k / pts.length) * 0.75;
+        ctx.strokeStyle = `rgba(${spark.color},${alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.moveTo(pts[k - 1].x, pts[k - 1].y);
+        ctx.lineTo(pts[k].x, pts[k].y);
+        ctx.stroke();
       }
-    }
-
-    if (cursor.active) {
-      for (const n of nodes) {
-        const d = Math.hypot(cursor.x - n.x, cursor.y - n.y);
-        if (d < CURSOR_DIST) {
-          ctx.strokeStyle = `rgba(255,178,122,${((1 - d / CURSOR_DIST) * 0.55).toFixed(3)})`;
-          ctx.beginPath();
-          ctx.moveTo(n.x, n.y);
-          ctx.lineTo(cursor.x, cursor.y);
-          ctx.stroke();
-        }
-      }
-    }
-
-    for (const n of nodes) {
-      ctx.fillStyle = `rgba(${n.c},0.85)`;
+      ctx.fillStyle = `rgba(${spark.color},0.95)`;
       ctx.beginPath();
-      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+      ctx.arc(spark.x, spark.y, 1.8, 0, Math.PI * 2);
       ctx.fill();
     }
   }
 
   function loop() {
-    step();
+    sparks.forEach(step);
     draw();
     frame = requestAnimationFrame(loop);
   }
 
   function start() {
-    if (reducedMotion || frame || !visible || document.hidden) return;
+    if (frame || document.hidden) return;
     frame = requestAnimationFrame(loop);
   }
 
@@ -148,18 +173,6 @@
 
   new ResizeObserver(resize).observe(host);
   resize();
-
-  if (reducedMotion) {
-    draw();
-    return;
-  }
-
-  // The layer is fixed, so it is "off-screen" only if hidden by layout; still
-  // observe it to honour the brief and to stop if it is ever display:none.
-  new IntersectionObserver((entries) => {
-    visible = entries[0].isIntersecting;
-    visible ? start() : stop();
-  }).observe(host);
 
   document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
 

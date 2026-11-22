@@ -8,56 +8,50 @@
      - Wordmark: black (#000), squared letterforms with softly rounded
        corners and very even stroke weight.
 
+   Every signature device below comes from that isometric geometry:
+     1. Isometric lattice   — the page background is a 30° cube grid, and
+                              light "sparks" travel along its lines.
+     2. Chevron edge        — light panels, the CTA panel and the footer have
+                              a V-shaped top edge, the shape of the M's top.
+     3. Bevel               — boxes with two corners cut at 30° (the cuts at
+                              the ends of the M's legs).
+     4. Rhombus marker      — a flat cube face (◆ squashed to 30°) before
+                              every label.
+     5. Extrusion           — on hover, cards cast a hard orange offset block,
+                              as if extruded into a cube.
+
    PALETTE ROLES
-   The logo has two colours (orange, black). The brief needs three brand
-   roles, so the missing ones are a shade and a tint of the orange:
-     --brand      #FE7620  logo orange. Primary buttons, icon tiles (hover),
-                           the main coloured band, active nav underline.
-     --brand-2    #B5460B  burnt orange, a deep shade of --brand. Links,
-                           hover states, the closing CTA band, left-border
-                           accents, and any orange that must be read as text.
-     --highlight  #FFB27A  peach, a light tint of --brand. Accent ONLY on
-                           dark (--ink / --brand-2) backgrounds: eyebrows,
-                           icons in tiles, CTA buttons on dark, ::selection.
-     --ink        #140C07  near-black with a warm orange cast (the wordmark's
-                           black, pulled toward the brand hue). Live
-                           background base, footer.
-   Neutrals are faintly warmed toward the orange so they sit with the brand.
+     --brand      #FE7620  logo orange. Fills, buttons, icons on dark,
+                           hover extrusions, active nav marker.
+     --brand-2    #B5460B  burnt orange (shade). Any orange read as text on
+                           light backgrounds; links; hover fills.
+     --highlight  #FFB27A  peach (tint). Accent on dark backgrounds only.
+     --ink        #140C07  warm near-black (the wordmark's black).
 
    CONTRAST (WCAG 2.x, measured)            ratio   rule
      --foreground on --background           17.4    body text ✓
      --muted-foreground on --background      7.1    secondary text ✓
-     --muted-foreground on --surface         6.5    ✓
      --brand-2 on white / --background       5.5    links + small orange text ✓
      --brand-2 on --surface                  4.9    ✓
-     --brand-2 on --brand-soft               4.9    icons in idle tiles ✓
-     white on --brand-2                      5.5    CTA band text ✓
+     white on --brand-2                      5.5    ✓
      --ink on --brand                        7.2    text/icons on orange fills ✓
+     --brand on --ink                        7.2    orange icons on black ✓
      --highlight on --ink                   11.0    accent on dark ✓
-     --brand on --ink                        7.2    orange on dark ✓
-     --input on white                        3.8    field underline (UI 3:1) ✓
-   RESTRICTIONS (the equivalent of RKS's "no yellow on white"):
+     --input on white                        3.8    field borders (UI 3:1) ✓
+   RESTRICTIONS
      ✗ --brand as text or icon on light backgrounds (2.7:1). Use --brand-2.
      ✗ white text on --brand (2.7:1). Orange fills always carry --ink text.
      ✗ --highlight on light backgrounds (1.8:1). Dark backgrounds only.
-     ~ --highlight on --brand-2 is 3.1:1: large text / icons / button
-       edges only, never body text.
 
-   SIGNATURE SHAPE — the "bevel"
-   The mark's legs end in 30° cuts (isometric). The site's signature is a
-   bevelled box: the top-left and bottom-right corners cut off at 30°
-   (wider than tall, ratio 1 : 0.577), the other two square. Three sizes:
-   .bevel-sm (0.5rem), .bevel (1.5rem), .bevel-lg (3rem). Used only on icon
-   tiles, photo frames, CTA bands, the content sheet and badges; cards and
-   buttons stay square.
-   It is drawn with clip-path, which also clips box-shadow and outlines, so:
-     - put shadows on a wrapper with filter: drop-shadow(), and
-     - never bevel a focusable element itself (bevel its parent/child).
+   CLIP-PATH NOTE
+   Bevel and chevron shapes use clip-path, which also clips box-shadow and
+   outlines: put shadows on a wrapper (filter: drop-shadow) and never clip a
+   focusable element itself.
 
    FONTS
-     Headings: Saira — squared, round-cornered geometric letters that echo
-               the wordmark without being a novelty display face.
-     Body:     Noto Sans — neutral and highly legible.
+     Headings: Saira — squared, round-cornered letters that echo the wordmark.
+     Body:     IBM Plex Sans — technical, highly legible.
+     Labels:   IBM Plex Mono — eyebrows, numbers, breadcrumbs.
    ========================================================================== */
 
 :root {
@@ -66,6 +60,7 @@
   --brand-2: #b5460b;
   --highlight: #ffb27a;
   --ink: #140c07;
+  --ink-2: #1e140d;
   --brand-soft: #fff0e5;
   --highlight-soft: #fff6ee;
 
@@ -81,27 +76,25 @@
   --danger: #b42318;
   --success: #15803d;
 
-  /* Live background */
-  --live-gradient: radial-gradient(
-    120% 90% at 85% 10%,
-    var(--brand) 0%,
-    color-mix(in srgb, var(--brand) 55%, var(--ink)) 38%,
-    var(--ink) 75%
-  );
+  /* Isometric lattice: triangle side 48px → tile 83.14 × 48 */
+  --lattice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='83.138' height='48'%3E%3Cg stroke='%23ffffff' stroke-opacity='0.055' stroke-width='1' fill='none'%3E%3Cpath d='M0 0L83.138 48M0 48L83.138 0M0.5 0V48M41.569 0V48'/%3E%3C/g%3E%3C/svg%3E");
+  --lattice-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='83.138' height='48'%3E%3Cg stroke='%23b5460b' stroke-opacity='0.07' stroke-width='1' fill='none'%3E%3Cpath d='M0 0L83.138 48M0 48L83.138 0M0.5 0V48M41.569 0V48'/%3E%3C/g%3E%3C/svg%3E");
 
   /* Type */
   --font-heading: "Saira", "Segoe UI", system-ui, sans-serif;
-  --font-body: "Noto Sans", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
 
-  /* Signature shape: 30° bevel (height = width × tan 30°) */
+  /* Signature shapes */
   --bevel-sm: 0.5rem;
   --bevel-md: 1.5rem;
   --bevel-lg: 3rem;
-  --bevel-ratio: 0.577;
+  --bevel-ratio: 0.577; /* tan 30° */
+  --chevron: 2.5rem;    /* depth of the V edge */
+  --extrude: 10px;      /* hover extrusion offset */
 
   /* Layout */
   --container: 76rem;
-  --sheet-max: 100rem;
   --header-h: 4rem;
 
   /* Motion */
@@ -112,10 +105,11 @@
 @media (min-width: 768px) {
   :root {
     --header-h: 5rem;
+    --chevron: 4rem;
   }
 }
 
-/* ---------- Signature shape utilities ---------- */
+/* ---------- Bevel: two corners cut at 30° ---------- */
 
 .bevel-sm,
 .bevel,
@@ -132,30 +126,32 @@
 .bevel-sm { --_x: var(--bevel-sm); }
 .bevel-lg { --_x: var(--bevel-lg); }
 
-/* ---------- Brand bar (precedes every eyebrow) ---------- */
+/* ---------- Chevron edges: the top of the M ---------- */
 
-.brand-bar {
-  display: inline-flex;
-  gap: 3px;
-  vertical-align: middle;
+.chevron-top {
+  clip-path: polygon(0 0, 50% var(--chevron), 100% 0, 100% 100%, 0 100%);
 }
 
-.brand-bar span {
-  width: 16px;
-  height: 4px;
+.chevron-both {
+  clip-path: polygon(
+    0 0, 50% var(--chevron), 100% 0,
+    100% calc(100% - var(--chevron)), 50% 100%, 0 calc(100% - var(--chevron))
+  );
 }
 
-.brand-bar span:nth-child(1) { background: var(--brand); }
-.brand-bar span:nth-child(2) { background: var(--brand-2); }
-.brand-bar span:nth-child(3) { background: var(--highlight); }
+/* ---------- Hexagon: cube silhouette ---------- */
 
-/* Full-width rule on top of the footer: 3fr / 2fr / 1fr */
-.brand-rule {
-  display: grid;
-  grid-template-columns: 3fr 2fr 1fr;
-  height: 4px;
+.hex {
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
 }
 
-.brand-rule span:nth-child(1) { background: var(--brand); }
-.brand-rule span:nth-child(2) { background: var(--brand-2); }
-.brand-rule span:nth-child(3) { background: var(--highlight); }
+/* ---------- Rhombus marker: a flat cube face, before every label ---------- */
+
+.marker {
+  display: inline-block;
+  flex: none;
+  width: 14px;
+  height: 8px;
+  background: currentColor;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}

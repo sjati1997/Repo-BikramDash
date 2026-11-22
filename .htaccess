@@ -1,2 +1,11 @@
-# Apache only: serve the branded 404 page. Other hosts have their own setting.
+# Apache only. Other hosts need equivalent settings.
+
+# Branded 404 page
 ErrorDocument 404 /404.html
+
+# Never serve secrets or server-side config
+<FilesMatch "^\.(env|git|htaccess)">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 ^/config/
+RedirectMatch 404 ^/\.git

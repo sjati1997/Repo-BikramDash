@@ -1,0 +1,15 @@
+{
+  "name": "metaxur-website",
+  "version": "1.0.0",
+  "description": "Metaxur marketing website: static pages served by a small Node server with a contact form endpoint.",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "echo \"No build step: the site is plain HTML, CSS and JavaScript.\""
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {}
+}

@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=Saira:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Saira:wght@500;600;700&display=swap" />
   <link rel="stylesheet" href="assets/css/tokens.css" />
   <link rel="stylesheet" href="assets/css/base.css" />
   <link rel="stylesheet" href="assets/css/components.css" />
@@ -57,7 +57,7 @@
             <li><span aria-current="page">Approach</span></li>
           </ol>
         </nav>
-        <p class="eyebrow"><span class="brand-bar" aria-hidden="true"><span></span><span></span><span></span></span>Our approach</p>
+        <p class="eyebrow"><span class="marker" aria-hidden="true"></span>Our approach</p>
         <h1 class="h-banner" id="page-title">Discover<span class="dot">.</span> Plan<span class="dot">.</span> Build<span class="dot">.</span> Support<span class="dot">.</span></h1>
         <p class="lead">Four steps we follow on every engagement, so you always know where the work stands and what comes next.</p>
       </div>
@@ -65,7 +65,7 @@
 
     <!-- ============ Light sheet: the four steps ============ -->
     <div class="sheet-wrap">
-      <div class="sheet bevel-lg">
+      <div class="sheet">
         <section class="section" aria-labelledby="steps-title">
           <div class="container">
             <h2 class="visually-hidden" id="steps-title">How we work, step by step</h2>
@@ -134,9 +134,9 @@
     <section class="section on-dark" aria-labelledby="commit-title">
       <div class="container grid-12" style="align-items:center">
         <div class="col-6" data-reveal>
-          <div class="tilt" data-tilt="8" style="max-width:30rem">
+          <div class="photo-wrap">
             <div class="photo-shadow">
-              <div class="photo-frame bevel" data-glare>
+              <div class="photo-frame bevel">
                 <picture>
                   <source srcset="assets/img/photos/commitment-blocks.webp" type="image/webp" />
                   <img src="assets/img/photos/commitment-blocks.jpg" alt="" width="1200" height="1500" loading="lazy" decoding="async" />
@@ -152,7 +152,7 @@
           </div>
         </div>
         <div class="col-6" data-reveal>
-          <p class="eyebrow"><span class="brand-bar" aria-hidden="true"><span></span><span></span><span></span></span>Our commitment</p>
+          <p class="eyebrow"><span class="marker" aria-hidden="true"></span>Our commitment</p>
           <h2 class="h-section" id="commit-title">Building relationships that last.</h2>
           <div class="border-list muted" style="margin-top:2rem">
             <p>We are honest about what will work and what won't, even when it is not what people expect to hear.</p>
@@ -165,29 +165,26 @@
 
     <!-- ============ Closing CTA band ============ -->
     <section class="cta-section" aria-labelledby="cta-title">
-      <div class="container">
-        <div class="cta-band bevel-lg on-dark" data-reveal>
-          <div class="band-photo" data-parallax-photo="12" aria-hidden="true">
-            <picture>
-              <source srcset="assets/img/photos/cta-towers.webp" type="image/webp" />
-              <img src="assets/img/photos/cta-towers.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async" />
-            </picture>
+      <div class="cta-panel chevron-top">
+        <div class="container cta-inner">
+          <div data-reveal>
+            <p class="eyebrow"><span class="marker" aria-hidden="true"></span>Get started</p>
+            <h2 class="h-section" id="cta-title">Let's build what's next<span class="dot">.</span></h2>
+            <div class="prose">
+              <p>Tell us where you are and where you want to be. We'll come back with an honest view of how we can help.</p>
+              <p>No obligation, and no jargon: just a clear conversation about your goals.</p>
+            </div>
+            <div class="btn-group">
+              <a class="btn btn-primary btn-lg" href="contact.html">Connect with us<svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow-right"></use></svg></a>
+              <a class="link-arrow" href="services.html">Explore our services<svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow-right"></use></svg></a>
+            </div>
           </div>
-          <svg class="cta-watermark" viewBox="0 0 200 192" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#mark"></use></svg>
-          <div class="grid-12">
-            <div class="col-8">
-              <p class="eyebrow"><span class="brand-bar" aria-hidden="true"><span></span><span></span><span></span></span>Get started</p>
-              <h2 class="h-section" id="cta-title">Let's build what's next.</h2>
-              <div class="prose">
-                <p>Tell us where you are and where you want to be. We'll come back with an honest view of how we can help.</p>
-                <p>No obligation, and no jargon: just a clear conversation about your goals.</p>
-              </div>
-            </div>
-            <div class="col-4 cta-action">
-              <span class="magnetic" data-magnetic>
-                <a class="btn btn-accent btn-lg" href="contact.html">Connect with us<svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow-right"></use></svg></a>
-              </span>
-            </div>
+          <div class="cta-art" aria-hidden="true" data-reveal>
+            <svg viewBox="-20 -40 240 280" focusable="false">
+              <path class="outline" d="M100 -28 208.25 34.5v125L100 222-8.25 159.5v-125Z" />
+              <path class="outline" d="M100 -12 194.4 42.5v109L100 206 5.6 151.5v-109Z" opacity=".45" />
+              <use class="fill" href="assets/img/icons.svg#mark" x="30" y="30" width="140" height="134" />
+            </svg>
           </div>
         </div>
       </div>

@@ -1,12 +1,12 @@
 /* ==========================================================================
-   Motion: keyframes, reveal states, entrances, spotlight, steps.
+   Motion: keyframes, reveal states, entrances, hero float, steps.
    Easing var(--ease) = cubic-bezier(0.22, 1, 0.36, 1), default 0.6s.
    ========================================================================== */
 
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(14px);
   }
 }
 
@@ -14,9 +14,20 @@
   to { transform: rotate(360deg); }
 }
 
-@keyframes bounce {
+@keyframes float {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(5px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes assemble {
+  from {
+    opacity: 0;
+    transform: translateY(-28px);
+  }
+}
+
+@keyframes dash {
+  to { stroke-dashoffset: -60; }
 }
 
 @keyframes pop {
@@ -28,16 +39,10 @@
 @keyframes ring {
   0% { transform: scale(0.85); opacity: 0; }
   30% { opacity: 0.9; }
-  100% { transform: scale(1.45); opacity: 0; }
+  100% { transform: scale(1.5); opacity: 0; }
 }
 
-@keyframes fill-x { to { transform: scaleX(1); } }
 @keyframes fill-y { to { transform: scaleY(1); } }
-
-@keyframes flow {
-  from { background-position: 0% 0; }
-  to { background-position: -200% 0; }
-}
 
 @keyframes swap-in {
   from {
@@ -52,7 +57,7 @@
 
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(18px);
   transition:
     opacity var(--duration) var(--ease),
     transform var(--duration) var(--ease);
@@ -80,90 +85,25 @@
 .page-banner .enter > :nth-child(4) { animation-delay: 180ms; }
 
 .enter-late {
-  animation: rise 0.7s var(--ease) 200ms backwards;
+  animation: rise 0.8s var(--ease) 200ms backwards;
 }
 
-.scroll-cue .icon {
-  animation: bounce 1.6s ease-in-out infinite;
+/* Hero mark: the four shapes drop into place one by one, then keep a slow
+   float at different rhythms (parallax uses `translate`, so the two never
+   conflict). Wireframe cubes march their dashes. */
+.hero-art .layer {
+  animation:
+    assemble 0.9s var(--ease) backwards,
+    float 6s ease-in-out 1s infinite;
 }
 
-/* ---------- Spotlight ---------- */
+.hero-art .layer:nth-of-type(1) { animation-delay: 0.25s, 1.2s; animation-duration: 0.9s, 6.5s; }
+.hero-art .layer:nth-of-type(2) { animation-delay: 0.4s, 1.4s; animation-duration: 0.9s, 5.5s; }
+.hero-art .layer:nth-of-type(3) { animation-delay: 0.55s, 1.6s; animation-duration: 0.9s, 7s; }
+.hero-art .layer:nth-of-type(4) { animation-delay: 0.7s, 1.8s; animation-duration: 0.9s, 6s; }
 
-/* Card: soft orange fill + 1px border glow that follow the cursor */
-.spot-card {
-  isolation: isolate;
-}
-
-.spot-card::before,
-.spot-card::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.4s var(--ease);
-}
-
-.spot-card::before {
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(
-    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    rgb(254 118 32 / 0.07),
-    transparent 60%
-  );
-}
-
-.spot-card::after {
-  inset: -1px;
-  padding: 1px;
-  background: radial-gradient(
-    260px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    var(--brand-2),
-    transparent 60%
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-}
-
-[data-spotlight]:hover .spot-card::before,
-[data-spotlight]:hover .spot-card::after {
-  opacity: 1;
-}
-
-/* Grid: hairline dividers light up near the cursor */
-.spot-grid {
-  background:
-    radial-gradient(
-      240px circle at var(--spot-x, -999px) var(--spot-y, -999px),
-      var(--brand-2),
-      transparent 70%
-    ),
-    var(--border);
-}
-
-/* Glow: band-wide peach wash */
-.spot-glow {
-  position: relative;
-}
-
-.spot-glow::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    520px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    rgb(255 178 122 / 0.16),
-    transparent 65%
-  );
-  opacity: 0;
-  transition: opacity 0.5s var(--ease);
-  pointer-events: none;
-}
-
-.spot-glow:hover::after {
-  opacity: 1;
+.hero-art .wire path:not(.solid) {
+  animation: dash 6s linear infinite;
 }
 
 /* Parallax photos inside bands */
@@ -182,17 +122,7 @@
 }
 
 .step.is-linked .step-line::after {
-  animation:
-    fill-y 0.75s linear forwards,
-    flow 2.4s linear infinite;
-}
-
-@media (min-width: 1024px) {
-  .step.is-linked .step-line::after {
-    animation:
-      fill-x 0.75s linear forwards,
-      flow 2.4s linear infinite;
-  }
+  animation: fill-y 0.75s linear forwards;
 }
 
 /* Contact form swap */
@@ -231,5 +161,9 @@
 
   .step-line::after {
     transform: none !important;
+  }
+
+  .step::after {
+    background-size: 100% 100%, auto !important;
   }
 }

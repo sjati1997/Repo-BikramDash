@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=Saira:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Saira:wght@500;600;700&display=swap" />
   <link rel="stylesheet" href="assets/css/tokens.css" />
   <link rel="stylesheet" href="assets/css/base.css" />
   <link rel="stylesheet" href="assets/css/components.css" />
@@ -56,7 +56,7 @@
             <li><span aria-current="page">Services</span></li>
           </ol>
         </nav>
-        <p class="eyebrow"><span class="brand-bar" aria-hidden="true"><span></span><span></span><span></span></span>Services</p>
+        <p class="eyebrow"><span class="marker" aria-hidden="true"></span>Services</p>
         <h1 class="h-banner" id="page-title">Practical support, from plan to delivery<span class="dot">.</span></h1>
         <p class="lead">Whether you need direction, structure or hands-on help to get something done, we shape the work around your goals.</p>
       </div>
@@ -66,40 +66,36 @@
     <section class="section on-dark" style="padding-top:0" aria-labelledby="what-title">
       <div class="container">
         <div class="section-head" data-reveal>
-          <p class="eyebrow"><span class="brand-bar" aria-hidden="true"><span></span><span></span><span></span></span>What we do</p>
-          <h2 class="h-section" id="what-title">Where we add value.</h2>
+          <p class="eyebrow"><span class="marker" aria-hidden="true"></span>What we do</p>
+          <h2 class="h-section" id="what-title">Where we add value<span class="dot">.</span></h2>
           <p class="lead">The kinds of work we take on with clients. Each engagement uses the pieces it needs.</p>
         </div>
         <!-- TODO(content): confirm these offerings -->
-        <ul class="hairline-grid spot-grid" data-spotlight role="list" data-reveal>
-          <li class="hairline-cell has-tile">
+        <ul class="bento" role="list">
+          <li class="bento-cell bento-cell--wide has-tile extrude" data-reveal>
             <span class="icon-tile bevel-sm"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#search"></use></svg></span>
             <h3 class="h-card">Assessment &amp; discovery</h3>
-            <p>A clear picture of where you are today, what is working and what is holding you back.</p>
+            <p>A clear picture of where you are today, what is working and what is holding you back. Every engagement starts here.</p>
           </li>
-          <li class="hairline-cell has-tile">
+          <li class="bento-cell has-tile extrude" data-reveal>
             <span class="icon-tile bevel-sm"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#map"></use></svg></span>
             <h3 class="h-card">Planning &amp; roadmaps</h3>
             <p>Priorities, milestones and owners agreed up front, so everyone knows what happens next.</p>
           </li>
-          <li class="hairline-cell has-tile">
+          <li class="bento-cell has-tile extrude" data-reveal>
             <span class="icon-tile bevel-sm"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#sliders"></use></svg></span>
             <h3 class="h-card">Process design</h3>
             <p>Simpler, more reliable ways of working that your team can run day to day.</p>
           </li>
-          <li class="hairline-cell has-tile">
+          <li class="bento-cell has-tile extrude" data-reveal>
             <span class="icon-tile bevel-sm"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#graduation"></use></svg></span>
             <h3 class="h-card">Training &amp; enablement</h3>
             <p>Hands-on support that builds lasting confidence and skills inside your team.</p>
           </li>
-          <li class="hairline-cell has-tile">
+          <li class="bento-cell has-tile extrude" data-reveal>
             <span class="icon-tile bevel-sm"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#life-buoy"></use></svg></span>
             <h3 class="h-card">Ongoing support</h3>
             <p>A steady partner after launch, to review progress and adjust as things change.</p>
-          </li>
-          <li class="hairline-cell hairline-cell--cta">
-            <p class="eyebrow" style="color:inherit;margin:0">Not sure where to start?</p>
-            <a class="h-card stretched" href="contact.html">Contact us<svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow-right"></use></svg></a>
           </li>
         </ul>
       </div>
@@ -107,52 +103,40 @@
 
     <!-- ============ Light sheet: service cards ============ -->
     <div class="sheet-wrap">
-      <div class="sheet bevel-lg">
+      <div class="sheet">
         <section class="section" aria-labelledby="services-title">
           <div class="container">
             <div class="section-head" data-reveal>
-              <p class="eyebrow"><span class="brand-bar" aria-hidden="true"><span></span><span></span><span></span></span>Services</p>
-              <h2 class="h-section" id="services-title">Four ways we work with you.</h2>
+              <p class="eyebrow"><span class="marker" aria-hidden="true"></span>Services</p>
+              <h2 class="h-section" id="services-title">Four ways we work with you<span class="dot">.</span></h2>
             </div>
             <!-- TODO(content): confirm the four services and their descriptions -->
-            <div class="service-grid" data-spotlight>
-              <article class="service-card spot-card has-tile" data-spotlight-item data-reveal>
-                <div class="service-card-top">
-                  <span class="icon-tile icon-tile--lg bevel-sm"><svg class="icon icon-lg" aria-hidden="true"><use href="assets/img/icons.svg#compass"></use></svg></span>
-                  <span class="big-num num" aria-hidden="true">01</span>
-                </div>
-                <h3 class="h-card">Strategy advisory</h3>
-                <p>Tailored plans that align business priorities, stakeholder needs and long-term execution.</p>
-                <a class="link-arrow stretched" href="contact.html?topic=Strategy%20advisory">Enquire<span class="visually-hidden"> about strategy advisory</span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow-up-right"></use></svg></a>
-              </article>
-              <article class="service-card spot-card has-tile" data-spotlight-item data-reveal>
-                <div class="service-card-top">
-                  <span class="icon-tile icon-tile--lg bevel-sm"><svg class="icon icon-lg" aria-hidden="true"><use href="assets/img/icons.svg#sliders"></use></svg></span>
-                  <span class="big-num num" aria-hidden="true">02</span>
-                </div>
-                <h3 class="h-card">Operational support</h3>
-                <p>Clear systems and refined processes that help teams work consistently and efficiently.</p>
-                <a class="link-arrow stretched" href="contact.html?topic=Operational%20support">Enquire<span class="visually-hidden"> about operational support</span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow-up-right"></use></svg></a>
-              </article>
-              <article class="service-card spot-card has-tile" data-spotlight-item data-reveal>
-                <div class="service-card-top">
-                  <span class="icon-tile icon-tile--lg bevel-sm"><svg class="icon icon-lg" aria-hidden="true"><use href="assets/img/icons.svg#users"></use></svg></span>
-                  <span class="big-num num" aria-hidden="true">03</span>
-                </div>
-                <h3 class="h-card">Stakeholder coordination</h3>
-                <p>Better communication across teams, partners and leadership to keep momentum aligned.</p>
-                <a class="link-arrow stretched" href="contact.html?topic=Stakeholder%20coordination">Enquire<span class="visually-hidden"> about stakeholder coordination</span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow-up-right"></use></svg></a>
-              </article>
-              <article class="service-card spot-card has-tile" data-spotlight-item data-reveal>
-                <div class="service-card-top">
-                  <span class="icon-tile icon-tile--lg bevel-sm"><svg class="icon icon-lg" aria-hidden="true"><use href="assets/img/icons.svg#route"></use></svg></span>
-                  <span class="big-num num" aria-hidden="true">04</span>
-                </div>
-                <h3 class="h-card">Implementation guidance</h3>
-                <p>Practical action plans that move ideas from concept into measurable outcomes.</p>
-                <a class="link-arrow stretched" href="contact.html?topic=Implementation%20guidance">Enquire<span class="visually-hidden"> about implementation guidance</span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow-up-right"></use></svg></a>
-              </article>
-            </div>
+            <ol class="service-list" role="list" data-reveal>
+          <li class="service-row">
+            <span class="num">01</span>
+            <h3>Strategy advisory</h3>
+            <p>Tailored plans that align business priorities, stakeholder needs and long-term execution.</p>
+            <a class="row-arrow stretched" href="contact.html?topic=Strategy%20advisory" aria-label="Enquire about strategy advisory"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow-up-right"></use></svg></a>
+          </li>
+          <li class="service-row">
+            <span class="num">02</span>
+            <h3>Operational support</h3>
+            <p>Clear systems and refined processes that help teams work consistently and efficiently.</p>
+            <a class="row-arrow stretched" href="contact.html?topic=Operational%20support" aria-label="Enquire about operational support"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow-up-right"></use></svg></a>
+          </li>
+          <li class="service-row">
+            <span class="num">03</span>
+            <h3>Stakeholder coordination</h3>
+            <p>Better communication across teams, partners and leadership to keep momentum aligned.</p>
+            <a class="row-arrow stretched" href="contact.html?topic=Stakeholder%20coordination" aria-label="Enquire about stakeholder coordination"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow-up-right"></use></svg></a>
+          </li>
+          <li class="service-row">
+            <span class="num">04</span>
+            <h3>Implementation guidance</h3>
+            <p>Practical action plans that move ideas from concept into measurable outcomes.</p>
+            <a class="row-arrow stretched" href="contact.html?topic=Implementation%20guidance" aria-label="Enquire about implementation guidance"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow-up-right"></use></svg></a>
+          </li>
+            </ol>
           </div>
         </section>
       </div>
@@ -160,29 +144,26 @@
 
     <!-- ============ Closing CTA band ============ -->
     <section class="cta-section" aria-labelledby="cta-title">
-      <div class="container">
-        <div class="cta-band bevel-lg on-dark" data-reveal>
-          <div class="band-photo" data-parallax-photo="12" aria-hidden="true">
-            <picture>
-              <source srcset="assets/img/photos/cta-towers.webp" type="image/webp" />
-              <img src="assets/img/photos/cta-towers.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async" />
-            </picture>
+      <div class="cta-panel chevron-top">
+        <div class="container cta-inner">
+          <div data-reveal>
+            <p class="eyebrow"><span class="marker" aria-hidden="true"></span>Get started</p>
+            <h2 class="h-section" id="cta-title">Let's build what's next<span class="dot">.</span></h2>
+            <div class="prose">
+              <p>Tell us where you are and where you want to be. We'll come back with an honest view of how we can help.</p>
+              <p>No obligation, and no jargon: just a clear conversation about your goals.</p>
+            </div>
+            <div class="btn-group">
+              <a class="btn btn-primary btn-lg" href="contact.html">Connect with us<svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow-right"></use></svg></a>
+              <a class="link-arrow" href="approach.html">See how we work<svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow-right"></use></svg></a>
+            </div>
           </div>
-          <svg class="cta-watermark" viewBox="0 0 200 192" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#mark"></use></svg>
-          <div class="grid-12">
-            <div class="col-8">
-              <p class="eyebrow"><span class="brand-bar" aria-hidden="true"><span></span><span></span><span></span></span>Get started</p>
-              <h2 class="h-section" id="cta-title">Let's build what's next.</h2>
-              <div class="prose">
-                <p>Tell us where you are and where you want to be. We'll come back with an honest view of how we can help.</p>
-                <p>No obligation, and no jargon: just a clear conversation about your goals.</p>
-              </div>
-            </div>
-            <div class="col-4 cta-action">
-              <span class="magnetic" data-magnetic>
-                <a class="btn btn-accent btn-lg" href="contact.html">Connect with us<svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow-right"></use></svg></a>
-              </span>
-            </div>
+          <div class="cta-art" aria-hidden="true" data-reveal>
+            <svg viewBox="-20 -40 240 280" focusable="false">
+              <path class="outline" d="M100 -28 208.25 34.5v125L100 222-8.25 159.5v-125Z" />
+              <path class="outline" d="M100 -12 194.4 42.5v109L100 206 5.6 151.5v-109Z" opacity=".45" />
+              <use class="fill" href="assets/img/icons.svg#mark" x="30" y="30" width="140" height="134" />
+            </svg>
           </div>
         </div>
       </div>
