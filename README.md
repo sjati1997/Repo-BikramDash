@@ -11,6 +11,7 @@ With Node.js 18 or newer, from this folder:
 ```bash
 npm start
 ```
+python -m http.server 8000 --bind 127.0.0.1
 
 Then open http://localhost:3000. (A PHP server also works:
 `php -S localhost:8000`.)

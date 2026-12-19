@@ -2006,3 +2006,197 @@
     padding-bottom: calc(7rem + var(--chevron));
   }
 }
+
+/* ==========================================================================
+   Services: eight divisions
+   ========================================================================== */
+
+/* Bento cells are links to each division's detail section */
+.bento-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bento-top .num {
+  font-size: 0.8125rem;
+  color: var(--brand);
+}
+
+.bento-cell h3 a {
+  color: inherit;
+}
+
+.bento-cell a:focus-visible {
+  outline: none;
+}
+
+.bento-cell:has(a:focus-visible) {
+  outline: 2px solid var(--ring-on-dark);
+  outline-offset: 3px;
+}
+
+.bento-cell p {
+  font-size: 0.9375rem;
+}
+
+/* Division detail sections */
+.division-list {
+  border-bottom: 1px solid var(--border);
+}
+
+.division {
+  display: grid;
+  gap: 1.75rem;
+  padding-block: 3rem;
+  border-top: 1px solid var(--border);
+}
+
+@media (min-width: 1024px) {
+  .division {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 4rem;
+    padding-block: 4rem;
+  }
+
+  /* The heading stays in view while its text scrolls past */
+  .division-head {
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+    align-self: start;
+  }
+}
+
+.division-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.division-meta .num {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+
+.division-tagline {
+  margin-top: 0.75rem;
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--brand-2);
+}
+
+.division-body > p + p {
+  margin-top: 1rem;
+}
+
+.division-body > p:first-child {
+  font-size: 1.0625rem;
+}
+
+.chips-label {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  list-style: none;
+  padding: 0;
+}
+
+.chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.8rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.chips li::before {
+  content: "";
+  width: 10px;
+  height: 6px;
+  flex: none;
+  background: var(--brand-2);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+/* Home hero: eight short service links in two rows of four */
+@media (min-width: 1024px) {
+  .hero-index--8 { margin-top: 3.5rem; }
+}
+
+.hero-index--8 a {
+  padding-block: 0.9rem;
+}
+
+/* Keep the wide tile's text clear of its outlined mark */
+.bento-cell--wide .h-card,
+.bento-cell--wide p {
+  position: relative;
+  z-index: 1;
+  max-width: min(100%, 24ch);
+}
+
+.bento-cell--wide p {
+  max-width: min(100%, 34ch);
+}
+
+/* ==========================================================================
+   Opening hours
+   ========================================================================== */
+
+/* Header: hours sit just above the "Connect with us" button */
+.header-actions {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.3rem;
+}
+
+.header-hours {
+  font-size: 0.6875rem;
+  line-height: 1;
+}
+
+/* Small clock line used in the CTA panel, contact form and mobile menu */
+.hours-note {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+
+.hours-note .icon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--brand-2);
+}
+
+.hours-note + .btn-group {
+  margin-top: 0.9rem;
+}
+
+.form-actions .hours-note {
+  margin-top: 0;
+}
+
+.mobile-menu-cta .hours-note {
+  margin: 0 0 0.9rem;
+}

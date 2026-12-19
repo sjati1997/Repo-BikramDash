@@ -59,7 +59,7 @@
           </ul>
         </nav>
         <div class="header-actions">
-          ${contact.hours ? `<span class="header-hours">${icon("clock")}${esc(contact.hours)}</span>` : ""}
+          ${contact.hours ? `<span class="header-hours">${icon("clock")}Open ${esc(contact.hours)}</span>` : ""}
           <a class="btn btn-primary btn-sm" href="${esc(at(cta.href))}">${esc(cta.label)}${icon("arrow-right")}</a>
         </div>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
@@ -78,6 +78,7 @@
                 .join("")}
             </ul>
             <div class="mobile-menu-cta">
+              ${contact.hours ? `<p class="hours-note">${icon("clock")}<span>Open ${esc(contact.hours)}</span></p>` : ""}
               <a class="btn btn-primary btn-lg btn-block" href="${esc(at(cta.href))}">${esc(cta.label)}${icon("arrow-right")}</a>
             </div>
           </nav>
@@ -257,11 +258,25 @@
     items.forEach((el) => observer.observe(el));
   }
 
+  /* ---------- Opening hours notes on the pages ---------- */
+
+  function renderHours() {
+    document.querySelectorAll("[data-hours]").forEach((note) => {
+      const text = note.querySelector("[data-hours-text]");
+      if (!contact.hours) {
+        note.hidden = true;
+        return;
+      }
+      if (text) text.textContent = contact.hours;
+    });
+  }
+
   /* ---------- Init ---------- */
 
   renderHeader();
   renderFooter();
   renderContactInfo();
+  renderHours();
   document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
   setupReveal();
 })();

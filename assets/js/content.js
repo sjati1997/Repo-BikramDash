@@ -10,13 +10,13 @@
 
 window.SITE = {
   name: "Metaxur",
-  legalName: "Metaxur", // TODO(content): registered legal name for the © line
+  legalName: "Metaxur Private Limited",
   url: "https://metaxur.info",
   logo: "assets/img/metaxur-logo.png", // black text, for light backgrounds
   logoLight: "assets/img/metaxur-logo-white.png", // white text, for dark backgrounds
-  tagline: "[Metaxur tagline]", // TODO(content)
+  tagline: null, // TODO(content): a short tagline for the footer (hidden while null)
   description:
-    "[One or two sentences on what Metaxur does and who it serves.]", // TODO(content)
+    "Metaxur Private Limited provides a comprehensive portfolio of professional services designed to address the evolving requirements of businesses across multiple industries.",
 
   nav: [
     { label: "Home", href: "index.html" },
@@ -33,7 +33,7 @@ window.SITE = {
     email: null, // TODO(content): e.g. "hello@metaxur.info"
     phone: null, // TODO(content): e.g. "+91 00000 00000"
     website: "https://metaxur.info",
-    hours: null, // TODO(content): e.g. "Mon – Fri, 9:00 – 18:00 IST"
+    hours: "10:00 AM – 6:00 PM", // opening hours, shown in the header, footer, contact page and CTA panels
     mapQuery: null // TODO(content): address or place name for the map embed
   },
 
@@ -42,10 +42,14 @@ window.SITE = {
 
   // Used by the contact form's topic list.
   formTopics: [
-    "Strategy advisory",
-    "Operational support",
-    "Stakeholder coordination",
-    "Implementation guidance",
+    "Domestic & International Recruitment Services",
+    "Healthcare & Medical Industry Services",
+    "Call Center & Business Process Outsourcing Services",
+    "E-Commerce & Business Operations",
+    "Logistics & Supply Chain Support",
+    "Digital Marketing Services",
+    "Web & Software Development",
+    "IT Consulting & Technology Solutions",
     "Something else"
   ]
 };
