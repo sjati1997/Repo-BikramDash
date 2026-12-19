@@ -14,7 +14,7 @@ window.SITE = {
   url: "https://metaxur.info",
   logo: "assets/img/metaxur-logo.png", // black text, for light backgrounds
   logoLight: "assets/img/metaxur-logo-white.png", // white text, for dark backgrounds
-  tagline: null, // TODO(content): a short tagline for the footer (hidden while null)
+  tagline: "Where Ambition Becomes Impact.",
   description:
     "Metaxur Private Limited provides a comprehensive portfolio of professional services designed to address the evolving requirements of businesses across multiple industries.",
 
