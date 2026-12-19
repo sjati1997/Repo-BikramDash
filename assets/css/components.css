@@ -541,9 +541,13 @@
   color: #fff;
 }
 
-.footer-desc {
-  margin-top: 0.75rem;
-  max-width: 28rem;
+/* "Send us a message" sits under the tagline in the brand column */
+.footer-cta {
+  margin-top: 1.5rem;
+}
+
+.footer-contact .footer-contact-list {
+  margin-bottom: 0;
 }
 
 .footer-social {
@@ -2199,4 +2203,28 @@
 
 .mobile-menu-cta .hours-note {
   margin: 0 0 0.9rem;
+}
+
+/* Hero headline: "Where Ambition / Becomes Impact." on two lines from
+   tablet width up (phones wrap naturally). */
+@media (min-width: 640px) {
+  .hero-title .line {
+    display: block;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  }
+
+  .hero-title {
+    font-size: clamp(3.5rem, 5.4vw, 4.75rem);
+  }
+}
+
+/* A long fact gets its own full-width row */
+.fact-box dl > .fact--wide {
+  grid-column: 1 / -1;
 }

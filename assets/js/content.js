@@ -15,8 +15,6 @@ window.SITE = {
   logo: "assets/img/metaxur-logo.png", // black text, for light backgrounds
   logoLight: "assets/img/metaxur-logo-white.png", // white text, for dark backgrounds
   tagline: "Where Ambition Becomes Impact.",
-  description:
-    "Metaxur Private Limited provides a comprehensive portfolio of professional services designed to address the evolving requirements of businesses across multiple industries.",
 
   nav: [
     { label: "Home", href: "index.html" },
@@ -29,12 +27,12 @@ window.SITE = {
   cta: { label: "Connect with us", href: "contact.html" },
 
   contact: {
-    address: null, // TODO(content): e.g. "Street, City, Postcode, Country"
+    address: "2, E, Laxmi Vihar, Phase, Badagada Canal Rd, Laxmisagar, Bhubaneswar, Odisha 751006",
     email: null, // TODO(content): e.g. "hello@metaxur.info"
-    phone: null, // TODO(content): e.g. "+91 00000 00000"
+    phone: ["+91 63709 46722", "+91 78550 02429"],
     website: "https://metaxur.info",
     hours: "10:00 AM – 6:00 PM", // opening hours, shown in the header, footer, contact page and CTA panels
-    mapQuery: null // TODO(content): address or place name for the map embed
+    mapQuery: "Laxmi Vihar, Badagada Canal Rd, Laxmisagar, Bhubaneswar, Odisha 751006" // shown on the contact page map
   },
 
   // TODO(content): add profiles as { label: "LinkedIn", href: "https://…" }

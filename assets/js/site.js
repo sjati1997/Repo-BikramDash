@@ -32,7 +32,17 @@
   const CONTACT_ROWS = [
     { key: "address", icon: "map-pin", label: "Office", render: (v) => esc(v) },
     { key: "email", icon: "mail", label: "Email", render: (v) => `<a href="mailto:${esc(v)}">${esc(v)}</a>` },
-    { key: "phone", icon: "phone", label: "Phone", render: (v) => `<a href="tel:${esc(v.replace(/[^+\d]/g, ""))}">${esc(v)}</a>` },
+    {
+      key: "phone",
+      icon: "phone",
+      label: "Phone",
+      // One number or a list; each becomes its own tap-to-call link.
+      render: (v) =>
+        []
+          .concat(v)
+          .map((n) => `<a href="tel:${esc(String(n).replace(/[^+\d]/g, ""))}">${esc(n)}</a>`)
+          .join('<span class="sep" aria-hidden="true"> / </span>')
+    },
     { key: "website", icon: "globe", label: "Website", render: (v) => `<a href="${esc(v)}">${esc(v.replace(/^https?:\/\//, ""))}</a>` },
     { key: "hours", icon: "clock", label: "Hours", render: (v) => esc(v) }
   ];
@@ -149,7 +159,7 @@
             <img src="${esc(at(SITE.logoLight || SITE.logo))}" alt="${esc(SITE.name || "")}" width="1031" height="206" loading="lazy" />
           </a>
           ${SITE.tagline ? `<p class="footer-tagline">${esc(SITE.tagline)}</p>` : ""}
-          ${SITE.description ? `<p class="footer-desc">${esc(SITE.description)}</p>` : ""}
+          <a class="btn btn-accent footer-cta" href="${at("contact.html")}">Send us a message${icon("arrow-right")}</a>
           ${
             social.length
               ? `<ul class="footer-social">${social
@@ -176,7 +186,6 @@
                   .join("")}</ul>`
               : ""
           }
-          <a class="btn btn-accent" href="${at("contact.html")}">Send us a message${icon("arrow-right")}</a>
         </div>
       </div>
       <div class="container">

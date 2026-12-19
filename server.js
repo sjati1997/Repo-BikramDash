@@ -113,12 +113,34 @@ function sendFile(req, res, file, status = 200) {
   fs.stat(file, (err, stat) => {
     if (err || !stat.isFile()) return notFound(req, res);
     const ext = path.extname(file).toLowerCase();
-    res.writeHead(status, {
+    // Pages, styles and scripts change with each deploy: browsers re-check
+    // them every time (a cheap 304 when unchanged). Images and fonts can be
+    // cached for a day.
+    const revalidate = [".html", ".css", ".js", ".svg", ".xml", ".txt"].includes(ext);
+    const lastModified = stat.mtime.toUTCString();
+    const etag = `W/"${stat.size.toString(16)}-${Math.floor(stat.mtimeMs).toString(16)}"`;
+    const headers = {
       ...SECURITY_HEADERS,
+      "Cache-Control": revalidate ? "no-cache" : "public, max-age=86400",
+      "Last-Modified": lastModified,
+      ETag: etag
+    };
+
+    const fresh =
+      status === 200 &&
+      (req.headers["if-none-match"] === etag ||
+        (!req.headers["if-none-match"] &&
+          req.headers["if-modified-since"] &&
+          new Date(req.headers["if-modified-since"]) >= new Date(lastModified)));
+    if (fresh) {
+      res.writeHead(304, headers);
+      return res.end();
+    }
+
+    res.writeHead(status, {
+      ...headers,
       "Content-Type": TYPES[ext],
-      "Content-Length": stat.size,
-      // Pages always revalidate; assets can be cached for a day.
-      "Cache-Control": ext === ".html" ? "no-cache" : "public, max-age=86400"
+      "Content-Length": stat.size
     });
     if (req.method === "HEAD") return res.end();
     fs.createReadStream(file).pipe(res);
